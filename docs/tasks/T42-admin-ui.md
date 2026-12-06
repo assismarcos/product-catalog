@@ -20,6 +20,7 @@ Build the admin master–detail screen with category create / rename / move / de
 - `frontend/src/views/AdminView.vue`
 - `frontend/src/components/CategoryFormDialog.vue`, `MoveCategoryDialog.vue`, `ProductFormDialog.vue`, `MoveProductDialog.vue`
 - their specs under `src/**/__tests__/`
+- Added with the developer's OK: `frontend/vitest.config.ts` (T00) inlines `element-plus` in tests. Without it, `el-form` validation never runs under Vitest, so the price rule test could not fail or pass for the right reason.
 
 ## Out of scope
 - Storefront (T41); changes to `api/**`, `composables/**` or `styles/**` (T40; report if one is needed)
