@@ -1,0 +1,175 @@
+/*
+ * Element Plus theme from docs/DESIGN-hp.md (DD-03 §2). Loaded after element-plus/dist/index.css and tokens.css,
+ * so these declarations win. Values with a design token reuse it; the light-n tints have no token and are fixed here.
+ */
+:root {
+  /* Brand: blue is the only action color; light-n mixes it with white, dark-2 is the pressed state. */
+  --el-color-primary: var(--primary);
+  --el-color-primary-light-3: #4e80e4;
+  --el-color-primary-light-5: #81a5ec;
+  --el-color-primary-light-7: #b3c9f3;
+  --el-color-primary-light-8: var(--primary-soft);
+  --el-color-primary-light-9: #e6edfb;
+  --el-color-primary-dark-2: var(--primary-deep);
+
+  --el-color-danger: var(--error);
+  --el-color-danger-light-3: #ca676b;
+  --el-color-danger-light-5: #d99395;
+  --el-color-danger-light-7: #e8bebf;
+  --el-color-danger-light-8: #f0d4d5;
+  --el-color-danger-light-9: #f9eaea;
+  --el-color-danger-dark-2: #8f1e22;
+  --el-color-error: var(--el-color-danger);
+  --el-color-error-light-9: var(--el-color-danger-light-9);
+
+  /* Ink instead of grey for info elements (alerts, the dark filter chips). */
+  --el-color-info: var(--ink);
+  --el-color-info-light-9: var(--cloud);
+
+  /* Text and surfaces */
+  --el-text-color-primary: var(--ink);
+  --el-text-color-regular: var(--charcoal);
+  --el-text-color-secondary: var(--graphite);
+  --el-text-color-placeholder: #8a8a8a;
+  --el-border-color: var(--steel);
+  --el-border-color-light: var(--hairline);
+  --el-border-color-lighter: var(--hairline);
+  --el-border-color-extra-light: #f2f2f2;
+  --el-fill-color: var(--fog);
+  --el-fill-color-light: var(--cloud);
+  --el-fill-color-lighter: #fafafa;
+  --el-bg-color: var(--canvas);
+  --el-bg-color-page: var(--cloud);
+  --el-bg-color-overlay: var(--canvas);
+  --el-overlay-color-lighter: rgba(26, 26, 26, 0.45);
+
+  /* Shape: sharp controls (4px) */
+  --el-border-radius-small: var(--r-sm);
+  --el-border-radius-base: var(--r-md);
+  --el-border-radius-round: var(--r-pill);
+
+  /* Depth: Soft Lift for cards (shadow="always"), Floating for dialogs and drawers */
+  --el-box-shadow-light: var(--lift);
+  --el-box-shadow: var(--floating);
+  --el-box-shadow-dark: 0 8px 24px rgba(26, 26, 26, 0.16);
+
+  /* Type and touch targets */
+  --el-font-family: var(--font);
+  --el-font-size-base: 16px;
+  --el-font-size-small: 14px;
+  --el-font-size-extra-small: 12px;
+  --el-component-size: 44px;
+  --el-component-size-small: 36px;
+  --el-component-size-large: 48px;
+}
+
+/* Buttons: Element Plus fixes their height in px, so --el-component-size alone does not reach them.
+   Uppercase with 0.7px tracking is the only place the design tracks letters. */
+.el-button {
+  height: var(--el-component-size);
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.el-button--small {
+  --el-button-size: var(--el-component-size-small);
+  padding: 0 16px;
+  font-size: 12.6px;
+}
+
+.el-button--large {
+  --el-button-size: var(--el-component-size-large);
+}
+
+.el-button--small,
+.el-button--large {
+  height: var(--el-button-size);
+}
+
+.el-button.is-link,
+.el-button.is-text {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+/* Cards: soft 16px corners, no border, Soft Lift. The variable is scoped to .el-card, so it is set there. */
+.el-card {
+  --el-card-border-radius: var(--r-xl);
+  border: 0;
+}
+
+/* Dialogs and drawers: 16px corners, display weight 500 titles. */
+.el-dialog {
+  --el-dialog-border-radius: var(--r-xl);
+  --el-dialog-padding-primary: 24px;
+}
+
+.el-dialog__title,
+.el-drawer__title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--el-text-color-primary);
+}
+
+/* Trees: roomy rows; the admin's current node uses primary-soft. */
+.el-tree {
+  --el-tree-node-content-height: 40px;
+}
+
+.el-tree-node__content {
+  border-radius: var(--r-lg);
+}
+
+.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+  background: var(--el-color-primary-light-8);
+}
+
+.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content .tree-name {
+  color: var(--el-color-primary-dark-2);
+  font-weight: 600;
+}
+
+/* Filter chips: ink pills (category-tab-active). */
+.el-tag.chip {
+  --el-tag-bg-color: var(--ink);
+  --el-tag-border-color: var(--ink);
+  --el-tag-text-color: var(--on-ink);
+  --el-tag-hover-color: var(--charcoal);
+  height: var(--el-component-size-small);
+  padding: 0 10px 0 16px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.el-tag.chip .el-tag__close {
+  color: var(--on-ink);
+}
+
+/* Selects match the 44px inputs. */
+.el-select__wrapper {
+  min-height: var(--el-component-size);
+  font-size: 16px;
+}
+
+/* Form labels above the field, semibold. */
+.el-form-item__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+}
+
+/* Touch screens: every target clears 44px (DESIGN-hp.md, Touch Targets). Last, so it wins over the rules above. */
+@media (pointer: coarse) {
+  :root {
+    --el-component-size-small: 44px;
+  }
+
+  .el-tree {
+    --el-tree-node-content-height: 44px;
+  }
+}

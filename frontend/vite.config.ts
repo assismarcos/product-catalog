@@ -24,4 +24,10 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  // Same-origin /api in dev, as nginx does in Docker, so the API needs no CORS (DD-03 §4).
+  server: {
+    proxy: {
+      '/api': 'http://localhost:5080',
+    },
+  },
 })
