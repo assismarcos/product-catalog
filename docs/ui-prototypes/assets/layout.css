@@ -1,0 +1,43 @@
+/* Page chrome and layout from docs/DESIGN-hp.md. Components (buttons, inputs, tree, dialogs, drawers, tables) come from Element Plus. */
+:root {
+  --ink: #1a1a1a; --on-ink: #fff; --canvas: #fff; --cloud: #f7f7f7; --fog: #e8e8e8; --steel: #c2c2c2;
+  --graphite: #636363; --charcoal: #3d3d3d; --hairline: #e8e8e8;
+  --primary: #024ad8; --primary-bright: #296ef9; --primary-soft: #c9e0fc; --primary-deep: #0e3191;
+  --r-lg: 8px; --r-xl: 16px;
+  --lift: 0 2px 8px rgba(26,26,26,.08);
+  --font: "Manrope", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 400 16px/1.4 var(--font); color: var(--ink); background: var(--canvas); }
+h1, h2, h3 { font-weight: 500; line-height: 1.1; margin: 0; }
+a { color: var(--primary); text-decoration: none; font-weight: 500; }
+[v-cloak] { display: none; }
+.caption { font-size: 14px; color: var(--charcoal); }
+.meta { font-size: 12px; color: var(--graphite); }
+.price { font-size: 24px; font-weight: 500; line-height: 1.17; }
+
+.utility { background: var(--ink); color: var(--on-ink); height: 36px; display: flex; align-items: center;
+  justify-content: space-between; padding: 0 24px; font-size: 14px; }
+.utility nav a { color: var(--on-ink); font-weight: 400; margin-left: 20px; opacity: .8; }
+.utility nav a.active { opacity: 1; font-weight: 600; border-bottom: 2px solid var(--primary-bright); padding-bottom: 2px; }
+.topnav { height: 64px; display: flex; align-items: center; gap: 24px; padding: 0 32px;
+  border-bottom: 1px solid var(--hairline); background: var(--canvas); position: sticky; top: 0; z-index: 20; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; white-space: nowrap; }
+.brand .mark { width: 28px; height: 28px; background: var(--primary); clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%); }
+.container { max-width: 1366px; margin: 0 auto; padding: 0 32px; }
+.footer { background: var(--ink); color: var(--steel); padding: 32px; font-size: 12px; margin-top: 80px; }
+.footer strong { color: var(--on-ink); font-size: 14px; }
+
+.tree-node { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; padding-right: 8px; font-size: 16px; }
+.tree-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree-count { margin-left: auto; font-size: 12px; color: var(--graphite); }
+
+@media (max-width: 767px) {
+  .utility { padding: 0 16px; font-size: 12px; }
+  .utility .tag { display: none; }
+  .topnav { padding: 0 16px; gap: 12px; height: 56px; }
+  .brand span { display: none; }
+  .container { padding: 0 16px; }
+  .footer { padding: 24px 16px; margin-top: 48px; }
+}

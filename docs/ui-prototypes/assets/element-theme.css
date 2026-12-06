@@ -1,0 +1,94 @@
+/*
+ * Element Plus theme from docs/DESIGN-hp.md.
+ * The real app uses the same file (frontend/src/styles/element-theme.css), loaded after element-plus/dist/index.css.
+ * Element Plus is themed through CSS variables, so this is the only place the library's look is changed.
+ */
+:root {
+  /* Brand: HP Electric Blue is the only action color; light-n mixes it with white, dark-2 is the pressed state. */
+  --el-color-primary: #024ad8;
+  --el-color-primary-light-3: #4e80e4;
+  --el-color-primary-light-5: #81a5ec;
+  --el-color-primary-light-7: #b3c9f3;
+  --el-color-primary-light-8: #c9e0fc;   /* primary-soft */
+  --el-color-primary-light-9: #e6edfb;
+  --el-color-primary-dark-2: #0e3191;    /* primary-deep */
+
+  --el-color-danger: #b3262b;            /* bloom-deep / error */
+  --el-color-danger-light-3: #ca676b;
+  --el-color-danger-light-5: #d99395;
+  --el-color-danger-light-7: #e8bebf;
+  --el-color-danger-light-8: #f0d4d5;
+  --el-color-danger-light-9: #f9eaea;
+  --el-color-danger-dark-2: #8f1e22;
+  --el-color-error: var(--el-color-danger);
+  --el-color-error-light-9: var(--el-color-danger-light-9);
+
+  --el-color-info: #1a1a1a;              /* ink: used for the dark filter chips */
+  --el-color-info-light-9: #f7f7f7;
+
+  /* Text and surfaces */
+  --el-text-color-primary: #1a1a1a;      /* ink */
+  --el-text-color-regular: #3d3d3d;      /* charcoal */
+  --el-text-color-secondary: #636363;    /* graphite */
+  --el-text-color-placeholder: #8a8a8a;
+  --el-border-color: #c2c2c2;            /* steel: inputs */
+  --el-border-color-light: #e8e8e8;      /* hairline */
+  --el-border-color-lighter: #e8e8e8;
+  --el-border-color-extra-light: #f2f2f2;
+  --el-fill-color-light: #f7f7f7;        /* cloud */
+  --el-fill-color-lighter: #fafafa;
+  --el-fill-color: #e8e8e8;              /* fog */
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #f7f7f7;
+  --el-bg-color-overlay: #ffffff;
+  --el-overlay-color-lighter: rgba(26, 26, 26, 0.45);
+
+  /* Shape: sharp controls (4px), soft containers (16px) */
+  --el-border-radius-small: 3px;
+  --el-border-radius-base: 4px;
+  --el-border-radius-round: 9999px;
+  --el-card-border-radius: 16px;
+  --el-dialog-border-radius: 16px;
+
+  /* Depth: Soft Lift for cards, Floating for overlays */
+  --el-box-shadow-light: 0 2px 8px rgba(26, 26, 26, 0.08);
+  --el-box-shadow: 0 8px 24px rgba(26, 26, 26, 0.12);
+  --el-box-shadow-dark: 0 8px 24px rgba(26, 26, 26, 0.16);
+
+  /* Type and touch targets (44px) */
+  --el-font-family: "Manrope", Arial, sans-serif;
+  --el-font-size-base: 16px;
+  --el-font-size-small: 14px;
+  --el-font-size-extra-small: 12px;
+  --el-component-size: 44px;
+  --el-component-size-small: 36px;
+  --el-component-size-large: 48px;
+}
+
+/* Buttons: uppercase with 0.7px tracking, the only place the design tracks letters. */
+.el-button { font-weight: 600; letter-spacing: .7px; text-transform: uppercase; font-size: 14px; }
+.el-button.is-link, .el-button.is-text { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.el-button--small { font-size: 12.6px; }
+
+/* Cards: no border, Soft Lift. */
+.el-card { border: 0; }
+
+/* Dialog and drawer headers use display weight 500. */
+.el-dialog__title, .el-drawer__title { font-weight: 500; font-size: 20px; color: var(--el-text-color-primary); }
+.el-dialog { padding: 24px; }
+
+/* Selected tree node in the admin uses primary-soft. */
+.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content { background: var(--el-color-primary-light-8); }
+.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content .tree-name { color: var(--el-color-primary-dark-2); font-weight: 600; }
+.el-tree-node__content { height: 40px; border-radius: 8px; }
+
+/* Filter chips: ink pills (category-tab-active). */
+.el-tag.chip { --el-tag-bg-color: #1a1a1a; --el-tag-border-color: #1a1a1a; --el-tag-text-color: #fff; --el-tag-hover-color: #3d3d3d;
+  height: 36px; padding: 0 10px 0 16px; border-radius: 9999px; font-size: 14px; font-weight: 500; }
+.el-tag.chip .el-tag__close { color: #fff; }
+
+/* Selects match the 44px inputs. */
+.el-select__wrapper { min-height: var(--el-component-size); font-size: 16px; }
+
+/* Form labels above the field, semibold. */
+.el-form-item__label { font-weight: 600; font-size: 14px; color: var(--el-text-color-primary); }

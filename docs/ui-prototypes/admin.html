@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog admin prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/element-plus@2.14.9/dist/index.css">
+<link rel="stylesheet" href="assets/element-theme.css">
+<link rel="stylesheet" href="assets/layout.css">
+<style>
+  body { background: var(--cloud); }
+  .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin: 32px 0 24px; }
+  .page-head h1 { font-size: 32px; }
+  .admin { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+  .tree-panel { position: sticky; top: 88px; max-height: calc(100vh - 112px); overflow: auto; }
+  .tree-panel .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .tree-panel h2 { font-size: 20px; }
+  .detail .el-card__body { padding: 32px; }
+  .detail-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+  .detail-head h2 { font-size: 32px; margin: 8px 0; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .actions .el-button + .el-button { margin-left: 0; }
+  .depth { display: flex; gap: 3px; margin-top: 10px; }
+  .depth i { width: 18px; height: 6px; border-radius: 2px; background: var(--fog); }
+  .depth i.on { background: var(--ink); }
+  .section-title { display: flex; justify-content: space-between; align-items: center; margin: 32px 0 12px; gap: 12px; }
+  .section-title h3 { font-size: 20px; }
+  .subcats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .subcats .el-button { text-transform: none; letter-spacing: 0; font-weight: 500; margin-left: 0; }
+  .thumb { width: 64px; height: 44px; border-radius: var(--r-lg); background: var(--cloud) center/cover; }
+  .row-actions .el-button { font-size: 18px; }
+  .p-card { display: grid; grid-template-columns: 64px 1fr auto; gap: 4px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+  .p-card .thumb { grid-row: span 2; }
+  .p-card .row-actions { grid-row: span 2; grid-column: 3; }
+  .picker-node { display: flex; align-items: center; gap: 8px; flex: 1; padding-right: 8px; }
+  .picker-node.off { color: var(--steel); cursor: not-allowed; }
+  .picker-node .why { margin-left: auto; font-size: 12px; color: var(--graphite); }
+  .dest { margin-top: 12px; font-size: 14px; }
+  .img-preview { aspect-ratio: 3/2; border-radius: var(--r-xl); background: var(--cloud) center/cover; margin-bottom: 16px; }
+  .back { margin: 8px 0 4px -4px; }
+  @media (max-width: 1023px) { .admin { grid-template-columns: 280px 1fr; } .detail .el-card__body { padding: 24px; } }
+  @media (max-width: 767px) {
+    body { background: var(--canvas); }
+    .page-head { margin: 16px 0; } .page-head h1 { font-size: 24px; }
+    .admin { grid-template-columns: 1fr; }
+    .tree-panel { position: static; max-height: none; box-shadow: none !important; }
+    .tree-panel .el-card__body, .detail .el-card__body { padding: 0; }
+    .detail { box-shadow: none !important; background: transparent; }
+    .detail-head h2 { font-size: 26px; }
+    .actions .el-button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<div id="app" v-cloak>
+  <div class="utility">
+    <div><span class="tag">Commercial printing · </span>Catalog admin</div>
+    <nav><a href="storefront.html">Shop</a><a class="active" href="admin.html">Admin</a></nav>
+  </div>
+  <header class="topnav">
+    <div class="brand"><div class="mark"></div><span>Print Catalog</span></div>
+    <span style="margin-left:auto;border:1px solid var(--ink);border-radius:8px;padding:2px 10px;font-size:12px">Admin</span>
+  </header>
+
+  <main class="container">
+    <div class="page-head" v-if="!isMobile || !showDetail">
+      <div><h1>Catalog</h1><p class="caption" style="margin:6px 0 0">Organize categories and the products inside them.</p></div>
+      <el-button v-if="!isMobile" :icon="icons.Plus" @click="openCategoryForm('create', null)">New category</el-button>
+    </div>
+
+    <div class="admin">
+      <el-card v-if="!isMobile || !showDetail" class="tree-panel" shadow="always">
+        <div class="head"><h2>Categories</h2>
+          <el-button v-if="isMobile" size="small" :icon="icons.Plus" @click="openCategoryForm('create', null)">New</el-button></div>
+        <el-tree ref="tree" :data="treeData" node-key="id" highlight-current :current-node-key="currentId"
+                 :default-expanded-keys="expanded" :expand-on-click-node="false" :props="{ label: 'name' }" @node-click="n => select(n.id)">
+          <template #default="{ data }">
+            <span class="tree-node"><el-icon color="#636363"><i-folder></i-folder></el-icon>
+              <span class="tree-name">{{ data.name }}</span><span class="tree-count">{{ data.own || '' }}</span></span>
+          </template>
+        </el-tree>
+      </el-card>
+
+      <el-card v-if="(!isMobile || showDetail) && cat" class="detail" shadow="always">
+        <el-button v-if="isMobile" class="back" link :icon="icons.ArrowLeft" @click="showDetail = false">All categories</el-button>
+        <el-breadcrumb separator="/">
+          <el-breadcrumb-item v-for="a in ancestors" :key="a.id"><a href="#" @click.prevent="select(a.id)">{{ a.name }}</a></el-breadcrumb-item>
+          <el-breadcrumb-item v-if="!ancestors.length">Top level</el-breadcrumb-item>
+        </el-breadcrumb>
+        <div class="detail-head">
+          <div>
+            <h2>{{ cat.name }}</h2>
+            <div class="caption">Level {{ depth }} of {{ MAX }} · {{ plural(kids.length, 'subcategory', 'subcategories') }} · {{ plural(items.length, 'product', 'products') }}</div>
+            <div class="depth" :title="`Depth ${depth} of ${MAX}`"><i v-for="n in MAX" :key="n" :class="{ on: n <= depth }"></i></div>
+          </div>
+          <div class="actions">
+            <el-button plain :icon="icons.Edit" @click="openCategoryForm('rename', cat)">Rename</el-button>
+            <el-button plain :icon="icons.Rank" @click="openMoveCategory">Move</el-button>
+            <el-button plain type="danger" :icon="icons.Delete" @click="deleteCategory">Delete</el-button>
+          </div>
+        </div>
+
+        <div class="section-title"><h3>Subcategories</h3>
+          <el-tooltip :disabled="depth < MAX" content="Maximum depth reached (10 levels)">
+            <span><el-button size="small" :icon="icons.Plus" :disabled="depth >= MAX" @click="openCategoryForm('create', cat.id)">Add subcategory</el-button></span>
+          </el-tooltip>
+        </div>
+        <div v-if="kids.length" class="subcats"><el-button v-for="k in kids" :key="k.id" round @click="select(k.id)">{{ k.name }}</el-button></div>
+        <p v-else class="caption" style="margin:0">{{ depth >= MAX ? 'This category is at the maximum depth (10).' : 'No subcategories.' }}</p>
+
+        <div class="section-title"><h3>Products</h3>
+          <el-button type="primary" size="small" :icon="icons.Plus" @click="openProductForm(null)">Add product</el-button></div>
+        <el-empty v-if="!items.length" description="No products in this category yet." :image-size="80"></el-empty>
+        <el-table v-else-if="!isMobile" :data="items" row-key="id">
+          <el-table-column width="88"><template #default="{ row }"><div class="thumb" :style="{ backgroundImage: `url('${row.image}')` }"></div></template></el-table-column>
+          <el-table-column label="Name" prop="name" min-width="160"><template #default="{ row }"><strong style="font-weight:600">{{ row.name }}</strong></template></el-table-column>
+          <el-table-column label="Code" prop="slug" min-width="130"></el-table-column>
+          <el-table-column label="Price range" min-width="120"><template #default="{ row }">{{ price(row) }}</template></el-table-column>
+          <el-table-column width="150" align="right">
+            <template #default="{ row }">
+              <span class="row-actions">
+                <el-tooltip content="Edit"><el-button link :icon="icons.Edit" @click="openProductForm(row)"></el-button></el-tooltip>
+                <el-tooltip content="Move to another category"><el-button link :icon="icons.Rank" @click="openMoveProduct(row)"></el-button></el-tooltip>
+                <el-tooltip content="Delete"><el-button link type="danger" :icon="icons.Delete" @click="deleteProduct(row)"></el-button></el-tooltip>
+              </span>
+            </template>
+          </el-table-column>
+        </el-table>
+        <div v-else>
+          <div v-for="row in items" :key="row.id" class="p-card">
+            <div class="thumb" :style="{ backgroundImage: `url('${row.image}')` }"></div>
+            <strong style="font-weight:600">{{ row.name }}</strong>
+            <span class="row-actions">
+              <el-button link :icon="icons.Edit" @click="openProductForm(row)"></el-button>
+              <el-button link :icon="icons.Rank" @click="openMoveProduct(row)"></el-button>
+              <el-button link type="danger" :icon="icons.Delete" @click="deleteProduct(row)"></el-button>
+            </span>
+            <span class="caption">{{ price(row) }}</span>
+          </div>
+        </div>
+      </el-card>
+    </div>
+  </main>
+
+  <!-- Category create / rename -->
+  <el-dialog v-model="catForm.open" :title="catForm.mode === 'rename' ? 'Rename category' : 'New category'" width="520px" :fullscreen="isMobile" @opened="$refs.catName?.focus()">
+    <el-alert v-if="catForm.mode === 'create'" type="info" :closable="false" style="margin-bottom:16px"
+              :title="`Parent: ${catForm.parentId ? pathLabel(catForm.parentId) : 'Top level'} · new level ${catForm.parentId ? T.depth(cats, catForm.parentId) + 1 : 1} of ${MAX}`"></el-alert>
+    <el-form ref="catFormRef" :model="catForm" :rules="catRules" label-position="top" @submit.prevent="saveCategory">
+      <el-form-item label="Name" prop="name">
+        <el-input ref="catName" v-model="catForm.name" maxlength="100" show-word-limit></el-input>
+        <div class="meta">Must be unique in the whole catalog (case-insensitive).</div>
+      </el-form-item>
+    </el-form>
+    <template #footer>
+      <el-button @click="catForm.open = false">Cancel</el-button>
+      <el-button type="primary" @click="saveCategory">{{ catForm.mode === 'rename' ? 'Save' : 'Create' }}</el-button>
+    </template>
+  </el-dialog>
+
+  <!-- Move category: invalid targets are disabled with the reason -->
+  <el-dialog v-model="moveCat.open" :title="`Move “${cat?.name}”`" width="560px" :fullscreen="isMobile">
+    <p class="caption" style="margin-top:0">Pick the new parent. The category moves with its {{ cat ? T.descendants(cats, cat.id).length : 0 }} subcategories and their products.</p>
+    <el-radio v-model="moveCat.target" :value="0" :disabled="cat?.parentId === null" border style="width:100%;margin-bottom:8px">
+      Top level <span v-if="cat?.parentId === null" class="meta">&nbsp;(current parent)</span></el-radio>
+    <el-tree :data="treeData" node-key="id" default-expand-all :expand-on-click-node="false" :props="{ label: 'name' }"
+             highlight-current @node-click="n => !whyNot(n.id) && (moveCat.target = n.id)" style="border:1px solid var(--hairline);border-radius:8px;padding:4px;max-height:320px;overflow:auto">
+      <template #default="{ data }">
+        <span class="picker-node" :class="{ off: whyNot(data.id) }">{{ data.name }}<span class="why">{{ whyNot(data.id) }}</span></span>
+      </template>
+    </el-tree>
+    <div class="dest">Destination: <strong>{{ moveCat.target === null ? '—' : moveCat.target === 0 ? 'Top level' : pathLabel(moveCat.target) }}</strong></div>
+    <template #footer>
+      <el-button @click="moveCat.open = false">Cancel</el-button>
+      <el-button type="primary" :disabled="moveCat.target === null" @click="saveMoveCategory">Move here</el-button>
+    </template>
+  </el-dialog>
+
+  <!-- Product create / edit -->
+  <el-dialog v-model="prodForm.open" :title="prodForm.id ? 'Edit product' : 'New product'" width="600px" :fullscreen="isMobile" top="5vh">
+    <div v-if="prodForm.image" class="img-preview" :style="{ backgroundImage: `url('${prodForm.image}')` }"></div>
+    <el-form ref="prodFormRef" :model="prodForm" :rules="prodRules" label-position="top">
+      <el-form-item label="Name" prop="name"><el-input v-model="prodForm.name" maxlength="150" @input="autoSlug"></el-input></el-form-item>
+      <el-form-item label="Product code" prop="slug">
+        <el-input v-model="prodForm.slug" maxlength="100" @input="prodForm.slugTouched = true"></el-input>
+        <div class="meta">Unique, URL-friendly. Filled from the name.</div>
+      </el-form-item>
+      <el-form-item label="Category" prop="categoryId">
+        <el-tree-select v-model="prodForm.categoryId" :data="treeData" node-key="id" :props="{ label: 'name' }" check-strictly default-expand-all :render-after-expand="false" style="width:100%"></el-tree-select>
+      </el-form-item>
+      <el-row :gutter="16">
+        <el-col :xs="24" :sm="12"><el-form-item label="Price from ($)" prop="min"><el-input-number v-model="prodForm.min" :min="0" :precision="2" controls-position="right" style="width:100%"></el-input-number></el-form-item></el-col>
+        <el-col :xs="24" :sm="12"><el-form-item label="Price to ($)" prop="max"><el-input-number v-model="prodForm.max" :min="0" :precision="2" controls-position="right" style="width:100%"></el-input-number></el-form-item></el-col>
+      </el-row>
+      <el-form-item label="Image URL" prop="image"><el-input v-model.lazy="prodForm.image" type="url"></el-input></el-form-item>
+      <el-form-item label="Description" prop="description"><el-input v-model="prodForm.description" type="textarea" :rows="3" maxlength="2000" show-word-limit></el-input></el-form-item>
+    </el-form>
+    <template #footer>
+      <el-button @click="prodForm.open = false">Cancel</el-button>
+      <el-button type="primary" @click="saveProduct">{{ prodForm.id ? 'Save' : 'Create' }}</el-button>
+    </template>
+  </el-dialog>
+
+  <!-- Move product -->
+  <el-dialog v-model="moveProd.open" :title="`Move “${moveProd.product?.name}”`" width="480px" :fullscreen="isMobile">
+    <el-form label-position="top">
+      <el-form-item label="New category">
+        <el-tree-select v-model="moveProd.target" :data="treeData" node-key="id" :props="{ label: 'name' }" check-strictly default-expand-all :render-after-expand="false" style="width:100%"></el-tree-select>
+        <div class="meta" v-if="moveProd.product">Currently in {{ pathLabel(moveProd.product.categoryId) }}</div>
+      </el-form-item>
+    </el-form>
+    <template #footer>
+      <el-button @click="moveProd.open = false">Cancel</el-button>
+      <el-button type="primary" @click="saveMoveProduct">Move</el-button>
+    </template>
+  </el-dialog>
+</div>
+
+<script src="https://unpkg.com/vue@3.5.47/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/element-plus@2.14.9/dist/index.full.min.js"></script>
+<script src="https://unpkg.com/@element-plus/icons-vue@2.3.2/dist/index.iife.min.js"></script>
+<script src="assets/data.js"></script>
+<script>
+const { createApp, ref, reactive, computed, nextTick, markRaw } = Vue;
+const { ElMessage, ElMessageBox } = ElementPlus;
+const T = window.Tree;
+const cats = reactive(structuredClone(window.CATALOG.categories));
+const products = reactive(structuredClone(window.CATALOG.products));
+let nextId = 100;
+
+createApp({
+  setup() {
+    const MAX = T.MAX_DEPTH;
+    const icons = markRaw(ElementPlusIconsVue);
+    const tree = ref(null);
+    const currentId = ref(3);
+    const expanded = ref([1, 2, 5]);
+    const showDetail = ref(false);
+    const mq = matchMedia("(max-width: 767px)");
+    const isMobile = ref(mq.matches);
+    mq.addEventListener("change", e => isMobile.value = e.matches);
+
+    const build = pid => T.children(cats, pid).map(c => ({ id: c.id, name: c.name, own: products.filter(p => p.categoryId === c.id).length, children: build(c.id) }));
+    const treeData = computed(() => build(null));
+    const cat = computed(() => T.byId(cats, currentId.value));
+    const ancestors = computed(() => cat.value ? T.path(cats, cat.value.id).slice(0, -1) : []);
+    const depth = computed(() => cat.value ? T.depth(cats, cat.value.id) : 0);
+    const kids = computed(() => cat.value ? T.children(cats, cat.value.id) : []);
+    const items = computed(() => products.filter(p => p.categoryId === currentId.value));
+    const pathLabel = id => T.path(cats, id).map(c => c.name).join(" / ");
+    const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+    const nameTaken = (name, exceptId) => cats.some(c => c.id !== exceptId && c.name.trim().toLowerCase() === name.trim().toLowerCase());
+
+    function select(id) {
+      currentId.value = id;
+      T.path(cats, id).forEach(a => a.id !== id && !expanded.value.includes(a.id) && expanded.value.push(a.id));
+      showDetail.value = true;
+      nextTick(() => tree.value?.setCurrentKey(id));
+    }
+
+    /* Categories */
+    const catFormRef = ref(null);
+    const catForm = reactive({ open: false, mode: "create", parentId: null, name: "" });
+    const catRules = { name: [
+      { required: true, whitespace: true, message: "Name is required.", trigger: "blur" },
+      { validator: (_, v, cb) => nameTaken(v || "", catForm.mode === "rename" ? currentId.value : null) ? cb(new Error(`A category named "${v.trim()}" already exists.`)) : cb(), trigger: "blur" }
+    ] };
+    function openCategoryForm(mode, target) {
+      Object.assign(catForm, { open: true, mode, parentId: mode === "create" ? target : null, name: mode === "rename" ? target.name : "" });
+      nextTick(() => catFormRef.value?.clearValidate());
+    }
+    async function saveCategory() {
+      if (!(await catFormRef.value.validate().catch(() => false))) return;
+      const name = catForm.name.trim();
+      if (catForm.mode === "rename") { cat.value.name = name; ElMessage.success("Category renamed"); }
+      else { const n = { id: nextId++, name, parentId: catForm.parentId }; cats.push(n); select(n.id); ElMessage.success("Category created"); }
+      catForm.open = false;
+    }
+
+    const moveCat = reactive({ open: false, target: null });
+    function whyNot(id) {
+      const c = cat.value; if (!c) return "";
+      if (id === c.id) return "this category";
+      if (T.descendants(cats, c.id).includes(id)) return "inside this category";
+      if (T.depth(cats, id) + T.height(cats, c.id) > MAX) return `would exceed ${MAX} levels`;
+      if (id === c.parentId) return "current parent";
+      return "";
+    }
+    function openMoveCategory() { moveCat.target = null; moveCat.open = true; }
+    function saveMoveCategory() {
+      cat.value.parentId = moveCat.target || null;
+      moveCat.open = false; select(cat.value.id); ElMessage.success("Category moved");
+    }
+
+    function deleteCategory() {
+      const c = cat.value, k = kids.value.length, n = items.value.length;
+      if (k || n) {
+        const parts = [k && plural(k, "subcategory", "subcategories"), n && plural(n, "product", "products")].filter(Boolean).join(" and ");
+        return ElMessageBox.alert(`“${c.name}” still has ${parts}. Move or delete them first. Nothing is deleted in cascade.`, "Can’t delete this category", { type: "error", confirmButtonText: "Got it" });
+      }
+      ElMessageBox.confirm(`“${c.name}” will be permanently deleted.`, "Delete category?", { type: "warning", confirmButtonText: "Delete", confirmButtonClass: "el-button--danger", cancelButtonText: "Cancel" })
+        .then(() => { cats.splice(cats.indexOf(c), 1); currentId.value = c.parentId; showDetail.value = false; ElMessage.success("Category deleted"); })
+        .catch(() => {});
+    }
+
+    /* Products */
+    const prodFormRef = ref(null);
+    const blank = () => ({ open: true, id: null, name: "", slug: "", slugTouched: false, categoryId: currentId.value, min: null, max: null, image: "", description: "" });
+    const prodForm = reactive({ ...blank(), open: false });
+    const slugify = s => s.toLowerCase().normalize("NFD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-");
+    const prodRules = {
+      name: [{ required: true, whitespace: true, message: "Name is required.", trigger: "blur" }],
+      slug: [{ required: true, message: "Code is required.", trigger: "blur" },
+             { pattern: /^[a-z0-9]+(-[a-z0-9]+)*$/, message: "Lowercase letters, digits and hyphens only.", trigger: "blur" },
+             { validator: (_, v, cb) => products.some(p => p.slug === v && p.id !== prodForm.id) ? cb(new Error("This code is already used.")) : cb(), trigger: "blur" }],
+      categoryId: [{ required: true, message: "Pick a category.", trigger: "change" }],
+      min: [{ required: true, type: "number", message: "Required.", trigger: "blur" }],
+      max: [{ required: true, type: "number", message: "Required.", trigger: "blur" },
+            { validator: (_, v, cb) => v !== null && prodForm.min !== null && v < prodForm.min ? cb(new Error("Must be ≥ price from.")) : cb(), trigger: "blur" }],
+      image: [{ type: "url", message: "Must be a full http(s) URL.", trigger: "blur" }]
+    };
+    function openProductForm(p) {
+      Object.assign(prodForm, p ? { open: true, id: p.id, name: p.name, slug: p.slug, slugTouched: true, categoryId: p.categoryId, min: p.min, max: p.max, image: p.image, description: p.description } : blank());
+      nextTick(() => prodFormRef.value?.clearValidate());
+    }
+    const autoSlug = () => { if (!prodForm.slugTouched) prodForm.slug = slugify(prodForm.name); };
+    async function saveProduct() {
+      if (!(await prodFormRef.value.validate().catch(() => false))) return;
+      const d = { name: prodForm.name.trim(), slug: prodForm.slug.trim(), categoryId: prodForm.categoryId, min: prodForm.min, max: prodForm.max, image: prodForm.image.trim(), description: prodForm.description.trim() };
+      if (prodForm.id) Object.assign(products.find(p => p.id === prodForm.id), d); else products.push({ id: nextId++, ...d });
+      ElMessage.success(prodForm.id ? "Product saved" : "Product created");
+      prodForm.open = false; select(d.categoryId);
+    }
+
+    const moveProd = reactive({ open: false, product: null, target: null });
+    function openMoveProduct(p) { Object.assign(moveProd, { open: true, product: p, target: p.categoryId }); }
+    function saveMoveProduct() {
+      moveProd.product.categoryId = moveProd.target; moveProd.open = false;
+      ElMessage.success(`Moved to ${T.byId(cats, moveProd.target).name}`);
+    }
+
+    function deleteProduct(p) {
+      ElMessageBox.confirm(`“${p.name}” will be removed from the storefront and permanently deleted.`, "Delete product?", { type: "warning", confirmButtonText: "Delete", confirmButtonClass: "el-button--danger", cancelButtonText: "Cancel" })
+        .then(() => { products.splice(products.indexOf(p), 1); ElMessage.success("Product deleted"); })
+        .catch(() => {});
+    }
+
+    return { T, cats, MAX, icons, tree, currentId, expanded, showDetail, isMobile, treeData, cat, ancestors, depth, kids, items,
+      pathLabel, plural, select, price: T.price,
+      catFormRef, catForm, catRules, openCategoryForm, saveCategory, moveCat, whyNot, openMoveCategory, saveMoveCategory, deleteCategory,
+      prodFormRef, prodForm, prodRules, openProductForm, autoSlug, saveProduct, moveProd, openMoveProduct, saveMoveProduct, deleteProduct };
+  }
+})
+  .use(ElementPlus)
+  .component("i-folder", ElementPlusIconsVue.Folder)
+  .mount("#app");
+</script>
+</body>
+</html>

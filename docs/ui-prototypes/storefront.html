@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storefront prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/element-plus@2.14.9/dist/index.css">
+<link rel="stylesheet" href="assets/element-theme.css">
+<link rel="stylesheet" href="assets/layout.css">
+<style>
+  .hero { margin: 32px 0 24px; }
+  .hero h1 { font-size: 44px; }
+  .hero p { margin: 8px 0 0; font-size: 18px; color: var(--charcoal); }
+  .search { flex: 1; max-width: 520px; margin-left: auto; }
+  .search .el-input { --el-input-height: 40px; }
+  .shop { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: start; }
+  .shop > section { min-width: 0; } /* lets the chip row scroll instead of widening the page */
+  .sidebar { position: sticky; top: 88px; max-height: calc(100vh - 112px); overflow: auto; }
+  .sidebar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .sidebar-head h2 { font-size: 20px; }
+  .toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; min-height: 36px; flex-wrap: wrap; }
+  .results { margin-left: auto; font-size: 14px; color: var(--graphite); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+  .product { cursor: pointer; border: 1px solid transparent; transition: border-color .15s; }
+  .product:hover { border-color: var(--fog); }
+  .product .el-card__body { padding: 16px; display: flex; flex-direction: column; gap: 8px; height: 100%; }
+  .thumb { aspect-ratio: 3/2; border-radius: var(--r-xl); background: var(--cloud) center/cover; }
+  .product h3 { font-size: 20px; }
+  .product .el-button { align-self: flex-start; margin-top: 4px; }
+  .detail-img { aspect-ratio: 3/2; border-radius: var(--r-xl); background: var(--cloud) center/cover; margin-bottom: 20px; }
+  .note { font-size: 12px; color: var(--graphite); background: var(--cloud); border-radius: var(--r-lg); padding: 12px 16px; margin-top: 24px; }
+  .filters-foot { display: flex; gap: 12px; }
+  .filters-foot .el-button--primary { flex: 1; }
+  @media (max-width: 1023px) { .shop { grid-template-columns: 260px 1fr; gap: 24px; } }
+  @media (max-width: 767px) {
+    .hero { margin: 20px 0 16px; } .hero h1 { font-size: 30px; } .hero p { font-size: 16px; }
+    .shop { grid-template-columns: 1fr; }
+    .toolbar { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 12px; padding: 0 16px 4px; }
+    .results { white-space: nowrap; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .product .el-card__body { padding: 10px; gap: 4px; }
+    .product h3 { font-size: 16px; } .product .price { font-size: 16px; }
+    .product .caption, .product .el-button { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="app" v-cloak>
+  <div class="utility">
+    <div><span class="tag">Commercial printing · </span>Storefront</div>
+    <nav><a class="active" href="storefront.html">Shop</a><a href="admin.html">Admin</a></nav>
+  </div>
+  <header class="topnav">
+    <div class="brand"><div class="mark"></div><span>Print Catalog</span></div>
+    <div class="search">
+      <el-input v-model="query" placeholder="Search products" clearable aria-label="Search products">
+        <template #suffix><el-icon><i-search></i-search></el-icon></template>
+      </el-input>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Print products</h1>
+      <p>Pick one or more categories to narrow the catalog.</p>
+    </section>
+
+    <div class="shop">
+      <el-card v-if="!isMobile" class="sidebar" shadow="always" aria-label="Categories">
+        <div class="sidebar-head"><h2>Categories</h2><el-button link type="primary" @click="clearAll">Clear</el-button></div>
+        <el-tree ref="tree" :data="treeData" node-key="id" show-checkbox :default-expanded-keys="[1, 2, 5]"
+                 :default-checked-keys="checked" :props="{ label: 'name' }" @check="onCheck">
+          <template #default="{ data }">
+            <span class="tree-node"><span class="tree-name">{{ data.name }}</span><span class="tree-count">{{ data.total }}</span></span>
+          </template>
+        </el-tree>
+      </el-card>
+
+      <section>
+        <div class="toolbar">
+          <el-button v-if="isMobile" size="small" @click="filtersOpen = true">
+            <el-icon><i-filter></i-filter></el-icon>&nbsp;Filters<span v-if="chips.length">&nbsp;({{ chips.length }})</span>
+          </el-button>
+          <el-tag v-for="c in chips" :key="c.id" class="chip" closable disable-transitions @close="uncheck(c.id)">{{ c.name }}</el-tag>
+          <el-button v-if="chips.length > 1" link type="primary" @click="clearAll">Clear all</el-button>
+          <span class="results">{{ label }}</span>
+        </div>
+
+        <el-empty v-if="!visible.length" description="No products here yet. Try another category or clear the filters.">
+          <el-button @click="clearAll">Clear filters</el-button>
+        </el-empty>
+        <div class="grid">
+          <el-card v-for="p in visible" :key="p.id" class="product" shadow="always" tabindex="0"
+                   @click="open(p)" @keydown.enter="open(p)">
+            <div class="thumb" :style="{ backgroundImage: `url('${p.image}')` }"></div>
+            <span class="meta">{{ categoryName(p.categoryId) }}</span>
+            <h3>{{ p.name }}</h3>
+            <span class="caption">{{ p.description }}</span>
+            <span class="price">{{ price(p) }}</span>
+            <el-button size="small" plain>View details</el-button>
+          </el-card>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><strong>Print Catalog</strong> · UI prototype · data from the challenge's sample JSON</footer>
+
+  <!-- Product details: right side panel on desktop, full screen on mobile -->
+  <el-drawer v-model="detailOpen" direction="rtl" :size="isMobile ? '100%' : '480px'" title="Product details">
+    <template v-if="current">
+      <div class="detail-img" :style="{ backgroundImage: `url('${current.image}')` }"></div>
+      <el-breadcrumb separator="/" style="margin-bottom:8px">
+        <el-breadcrumb-item v-for="c in path(current.categoryId)" :key="c.id">{{ c.name }}</el-breadcrumb-item>
+      </el-breadcrumb>
+      <h2 style="font-size:32px;margin-bottom:12px">{{ current.name }}</h2>
+      <div class="price">{{ price(current) }}</div>
+      <p style="font-size:18px;color:var(--charcoal)">{{ current.description }}</p>
+      <el-descriptions :column="1" border size="default" style="margin-top:24px">
+        <el-descriptions-item label="Product code">{{ current.slug }}</el-descriptions-item>
+        <el-descriptions-item label="Category">{{ categoryName(current.categoryId) }}</el-descriptions-item>
+        <el-descriptions-item label="Price range">From ${{ current.min }} to ${{ current.max }}</el-descriptions-item>
+      </el-descriptions>
+      <div class="note">Prices are ranges that depend on quantity, stock and finish. Ordering is outside this challenge.</div>
+    </template>
+    <template #footer><el-button @click="detailOpen = false">Back to catalog</el-button></template>
+  </el-drawer>
+
+  <!-- Mobile only: category filter as a full-screen sheet -->
+  <el-drawer v-if="isMobile" v-model="filtersOpen" direction="btt" size="100%" title="Filter by category">
+    <el-tree ref="tree" :data="treeData" node-key="id" show-checkbox :default-expanded-keys="[1, 2, 5]"
+             :default-checked-keys="checked" :props="{ label: 'name' }" @check="onCheck">
+      <template #default="{ data }">
+        <span class="tree-node"><span class="tree-name">{{ data.name }}</span><span class="tree-count">{{ data.total }}</span></span>
+      </template>
+    </el-tree>
+    <template #footer>
+      <div class="filters-foot">
+        <el-button @click="clearAll">Clear</el-button>
+        <el-button type="primary" @click="filtersOpen = false">Show {{ label }}</el-button>
+      </div>
+    </template>
+  </el-drawer>
+</div>
+
+<script src="https://unpkg.com/vue@3.5.47/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/element-plus@2.14.9/dist/index.full.min.js"></script>
+<script src="https://unpkg.com/@element-plus/icons-vue@2.3.2/dist/index.iife.min.js"></script>
+<script src="assets/data.js"></script>
+<script>
+const { createApp, ref, computed, nextTick, onMounted } = Vue;
+const { categories: cats, products } = window.CATALOG;
+const T = window.Tree;
+
+createApp({
+  setup() {
+    const tree = ref(null);
+    const checked = ref([]);           // every checked node id (Element Plus cascades parent -> children)
+    const query = ref("");
+    const detailOpen = ref(false), filtersOpen = ref(false), current = ref(null);
+    const mq = matchMedia("(max-width: 767px)");
+    const isMobile = ref(mq.matches);
+    mq.addEventListener("change", e => isMobile.value = e.matches);
+
+    const subtree = id => [id, ...T.descendants(cats, id)];
+    const build = pid => T.children(cats, pid).map(c => ({
+      id: c.id, name: c.name, children: build(c.id),
+      total: products.filter(p => subtree(c.id).includes(p.categoryId)).length
+    }));
+    const treeData = build(null);
+
+    // Chips show only the top-most checked nodes: a checked parent stands for its whole subtree.
+    const chips = computed(() => checked.value
+      .filter(id => !checked.value.includes(T.byId(cats, id).parentId))
+      .map(id => T.byId(cats, id)));
+    // Union of the selected subtrees (AC-10); the real app sends the chip ids to GET /api/products.
+    const visible = computed(() => {
+      const ids = new Set(chips.value.flatMap(c => subtree(c.id)));
+      const q = query.value.trim().toLowerCase();
+      return products.filter(p => (!ids.size || ids.has(p.categoryId)) && (!q || p.name.toLowerCase().includes(q)));
+    });
+    const label = computed(() => `${visible.value.length} product${visible.value.length === 1 ? "" : "s"}`);
+
+    const onCheck = (_, state) => { checked.value = [...state.checkedKeys]; };
+    const uncheck = id => { tree.value?.setChecked(id, false, true); checked.value = tree.value ? tree.value.getCheckedKeys() : checked.value.filter(k => !subtree(id).includes(k)); };
+    const clearAll = () => { tree.value?.setCheckedKeys([]); checked.value = []; };
+    const open = p => { current.value = p; detailOpen.value = true; };
+
+    return { tree, checked, query, detailOpen, filtersOpen, current, isMobile, treeData, chips, visible, label,
+      onCheck, uncheck, clearAll, open,
+      price: T.price, path: id => T.path(cats, id), categoryName: id => T.byId(cats, id).name };
+  }
+})
+  .use(ElementPlus)
+  .component("i-search", ElementPlusIconsVue.Search)
+  .component("i-filter", ElementPlusIconsVue.Filter)
+  .mount("#app");
+</script>
+</body>
+</html>
