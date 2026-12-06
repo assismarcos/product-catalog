@@ -46,6 +46,8 @@
   --utility-height: 36px;
   --nav-height: 64px;
   --status-height: 28px;
+  /* Utility strip + nav bar, both pinned to the top; sticky panels start below them. */
+  --header-height: calc(var(--utility-height) + var(--nav-height));
   --content-max-width: 1366px;
 }
 

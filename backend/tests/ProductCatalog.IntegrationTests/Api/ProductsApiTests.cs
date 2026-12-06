@@ -59,7 +59,7 @@ public sealed class ProductsApiTests(SqlServerFixture fixture) : ApiTestBase(fix
     }
 
     [Fact]
-    public async Task GetProducts_WithBusinessAndSpecialty_ReturnsFourteenSeededProducts()
+    public async Task GetProducts_WithBusinessAndSpecialty_ReturnsSixtySeededProducts()
     {
         // Arrange
         await SeedSampleCatalogAsync();
@@ -73,7 +73,7 @@ public sealed class ProductsApiTests(SqlServerFixture fixture) : ApiTestBase(fix
         // Assert
         response.StatusCode.ShouldBe(HttpStatusCode.OK); // AC-10
         var products = await response.Content.ReadFromJsonAsync<List<ProductSummary>>(Ct);
-        products.ShouldNotBeNull().Count.ShouldBe(14);
+        products.ShouldNotBeNull().Count.ShouldBe(60);
         products.ShouldContain(p => p.Slug == "business-cards");
         products.ShouldContain(p => p.Slug == "certificates");
     }
@@ -90,7 +90,7 @@ public sealed class ProductsApiTests(SqlServerFixture fixture) : ApiTestBase(fix
         // Assert
         response.StatusCode.ShouldBe(HttpStatusCode.OK); // AC-10
         var products = await response.Content.ReadFromJsonAsync<List<ProductSummary>>(Ct);
-        products.ShouldNotBeNull().Count.ShouldBe(19);
+        products.ShouldNotBeNull().Count.ShouldBe(100);
         products.Select(p => p.Name).ShouldBeInOrder(SortDirection.Ascending, StringComparer.OrdinalIgnoreCase);
     }
 

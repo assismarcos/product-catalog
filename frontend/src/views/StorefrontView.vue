@@ -217,8 +217,8 @@ onBeforeUnmount(() => {
 
 .sidebar {
   position: sticky;
-  top: calc(var(--nav-height) + var(--space-xl));
-  max-height: calc(100vh - var(--nav-height) - 2 * var(--space-xl));
+  top: calc(var(--header-height) + var(--space-xl));
+  max-height: calc(100vh - var(--header-height) - var(--status-height) - 2 * var(--space-xl));
   overflow: auto;
 }
 

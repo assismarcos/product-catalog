@@ -49,9 +49,10 @@ const isAdmin = computed(() => route.name === 'admin')
   padding-bottom: var(--space-xxl);
 }
 
-/* Above the sticky nav, so the links' enlarged hit area is not covered by it. */
+/* Pinned to the top like the status bar at the bottom; above the nav, so the links' enlarged hit area stays clickable. */
 .utility {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 21;
   display: flex;
   align-items: center;
@@ -97,7 +98,7 @@ const isAdmin = computed(() => route.name === 'admin')
 
 .topnav {
   position: sticky;
-  top: 0;
+  top: var(--utility-height);
   z-index: 20;
   display: flex;
   align-items: center;

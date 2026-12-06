@@ -1,5 +1,4 @@
 using System.Net;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
 using ProductCatalog.IntegrationTests.Fixtures;
 
@@ -57,7 +56,7 @@ public sealed class HostTests(SqlServerFixture fixture) : IAsyncLifetime
 
         // Assert
         await using var db = fixture.CreateDbContext();
-        (await db.Categories.CountAsync(Ct)).ShouldBe(7); // AC-13
-        (await db.Products.CountAsync(Ct)).ShouldBe(19);
+        (await db.Categories.CountAsync(Ct)).ShouldBe(17); // AC-13
+        (await db.Products.CountAsync(Ct)).ShouldBe(100);
     }
 }
