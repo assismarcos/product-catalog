@@ -51,6 +51,18 @@ Built with Claude Code in a spec-driven workflow ([ADR-0010](docs/adr/0010-spec-
 
 Where AI is trusted less (tree rules, error mapping, test fixtures), review was line by line and the tests sit on the 9/10/11 boundaries ([workflow](docs/genai/02-workflow.md)).
 
+## Known limitations
+
+Found in the final review and left as they are, because each one is small and none breaks an acceptance criterion:
+
+- **OpenAPI response schemas:** the actions return `IActionResult`, so the Scalar reference lists the routes and request bodies but not the response shapes. Adding `[ProducesResponseType<T>]` to each action would fix it; [docs/api.md](docs/api.md) is the contract meanwhile.
+- **Filter chips:** the close icon of Element Plus `el-tag` cannot be reached with the keyboard. Keyboard users uncheck the category in the tree instead.
+- **Admin background:** the admin page uses the white page background, not the light grey of the prototype.
+- **Product cards** show no description, because the list endpoint returns summaries; the description is in the details panel.
+- **Responsive admin:** the storefront was checked in a browser at 360, 768 and 1280 px; the admin layout was built and unit-tested for those breakpoints but not checked in a browser.
+- **Frontend test speed:** Vitest transforms Element Plus so that form rules run in tests, which takes the suite from about 6 s to about 20 s.
+- **npm audit** reports moderate advisories in development-only packages (build and test tooling); none ship in the built SPA.
+
 ## Next steps
 
 1. Authentication with an `Admin` policy on the write actions, and login in the SPA.

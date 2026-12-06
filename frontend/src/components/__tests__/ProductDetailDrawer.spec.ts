@@ -51,7 +51,7 @@ describe('ProductDetailDrawer', () => {
   })
 
   it('open_OnMobile_FillsTheWholeScreen', async () => {
-    // AC-11: side panel on desktop, full-screen sheet on mobile
+    // AC-11, AC-12: side panel on desktop, full-screen sheet on mobile
     const wrapper = await mountDrawer(true)
 
     expect(wrapper.find('.el-drawer').attributes('style')).toContain('width: 100%')
