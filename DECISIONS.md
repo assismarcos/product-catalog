@@ -17,7 +17,7 @@ The brief leaves some rules open on purpose. How I read them ([improvements.md Â
 - **"Live" tree:** read from the database on every load and when the tab regains focus; no push.
 - **Price range** is stored as two decimals (USD) and shown as text; the seed parses `"$15 - $100"`. The JSON `id` becomes the product's unique code (slug); records get integer ids.
 - Siblings are sorted by name; there is no manual ordering.
-- **Seed:** the brief's sample JSON plus 8 products (19 in total), so filtering and the product table have more to show; the new products use the same placeholder images.
+- **Seed:** the brief's catalog grown to 80 products (20 per leaf category) so filtering and the product table have more to show, plus a "Tree Depth Demo" branch that reaches level 10 with two products per level, for demonstrating the depth limit (100 products in total). New products use the same placeholder images.
 
 ## Trade-offs
 

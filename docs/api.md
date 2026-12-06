@@ -19,8 +19,8 @@ There is no authentication in this version (see [improvements.md](improvements.m
 [
   {
     "id": 1, "name": "Print Products", "parentId": null, "level": 1,
-    "productCount": 0, "totalProductCount": 19,
-    "children": [ { "id": 2, "name": "Business", "parentId": 1, "level": 2, "productCount": 0, "totalProductCount": 10, "children": [ /* ... */ ] } ]
+    "productCount": 0, "totalProductCount": 80,
+    "children": [ { "id": 2, "name": "Business", "parentId": 1, "level": 2, "productCount": 0, "totalProductCount": 40, "children": [ /* ... */ ] } ]
   }
 ]
 

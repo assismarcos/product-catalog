@@ -109,9 +109,9 @@ public sealed class CategoriesApiTests(SqlServerFixture fixture) : ApiTestBase(f
         response.StatusCode.ShouldBe(HttpStatusCode.Conflict); // AC-6
         var problem = await ReadProblemAsync(response);
         problem.Code.ShouldBe("category.not_empty");
-        problem.Detail.ShouldNotBeNull().ShouldContain("5 products");
+        problem.Detail.ShouldNotBeNull().ShouldContain("20 products");
         var products = await Client.GetFromJsonAsync<List<ProductSummary>>("/api/products", Ct);
-        products.ShouldNotBeNull().Count.ShouldBe(19);
+        products.ShouldNotBeNull().Count.ShouldBe(100);
     }
 
     [Fact]
@@ -140,11 +140,17 @@ public sealed class CategoriesApiTests(SqlServerFixture fixture) : ApiTestBase(f
         // Assert
         response.StatusCode.ShouldBe(HttpStatusCode.OK); // AC-9, AC-13
         var tree = await response.Content.ReadFromJsonAsync<List<CategoryNode>>(Ct);
-        var root = tree.ShouldNotBeNull().ShouldHaveSingleItem();
-        root.Name.ShouldBe("Print Products");
-        root.TotalProductCount.ShouldBe(19);
+        tree.ShouldNotBeNull().Select(r => r.Name).ShouldBe(["Print Products", "Tree Depth Demo"]);
+        var root = tree[0];
+        root.TotalProductCount.ShouldBe(80);
         root.Children.Select(c => (c.Name, c.Level, c.TotalProductCount))
-            .ShouldBe([("Business", 2, 10), ("Publishing & Custom", 2, 9)]);
-        FindNode(tree, "Specialty & Custom").ProductCount.ShouldBe(4);
+            .ShouldBe([("Business", 2, 40), ("Publishing & Custom", 2, 40)]);
+        FindNode(tree, "Specialty & Custom").ProductCount.ShouldBe(20);
+
+        // AC-5: the demo branch reaches the maximum depth, with two products on every level
+        tree[1].TotalProductCount.ShouldBe(20);
+        var deepest = FindNode(tree, "Tree Depth Level 10");
+        deepest.Level.ShouldBe(10);
+        deepest.ProductCount.ShouldBe(2);
     }
 }

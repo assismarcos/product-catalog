@@ -19,9 +19,15 @@ public sealed class CatalogSeeder(CatalogDbContext db, TimeProvider clock)
             return;
         }
 
-        var root = await ReadSeedAsync(ct);
+        // The file lists the top-level categories: the brief's catalog first, then the depth-limit demo (DD-04 §3).
+        var roots = await ReadSeedAsync(ct);
+        var now = _clock.GetUtcNow();
         await using var transaction = await _db.Database.BeginTransactionAsync(ct);
-        await AddCategoryAsync(root, parentId: null, _clock.GetUtcNow(), ct);
+        foreach (var root in roots)
+        {
+            await AddCategoryAsync(root, parentId: null, now, ct);
+        }
+
         await transaction.CommitAsync(ct);
     }
 
@@ -49,11 +55,11 @@ public sealed class CatalogSeeder(CatalogDbContext db, TimeProvider clock)
         await _db.SaveChangesAsync(ct);
     }
 
-    private static async Task<SeedNode> ReadSeedAsync(CancellationToken ct)
+    private static async Task<IReadOnlyList<SeedNode>> ReadSeedAsync(CancellationToken ct)
     {
         await using var stream = typeof(CatalogSeeder).Assembly.GetManifestResourceStream(ResourceName)
             ?? throw new InvalidOperationException($"Embedded resource '{ResourceName}' was not found.");
-        return await JsonSerializer.DeserializeAsync<SeedNode>(stream, JsonSerializerOptions.Web, ct)
+        return await JsonSerializer.DeserializeAsync<List<SeedNode>>(stream, JsonSerializerOptions.Web, ct)
             ?? throw new InvalidOperationException($"Embedded resource '{ResourceName}' is empty.");
     }
 

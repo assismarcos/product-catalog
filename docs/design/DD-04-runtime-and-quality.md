@@ -50,11 +50,11 @@ volumes:
 Local development without Docker for the app: run `db` only (`docker compose up db`), `dotnet run` the API, `npm run dev` the frontend (Vite proxy `/api` → `http://localhost:5080`).
 
 ## 3. Seed
-- `Infrastructure/Persistence/Seed/catalog-seed.json` is the sample JSON from the brief plus 8 products added at the developer's request in T60, two per leaf category, with the same placeholder images (embedded resource).
+- `Infrastructure/Persistence/Seed/catalog-seed.json` (embedded resource) is a list of top-level categories: the brief's catalog, extended at the developer's request (T60, T61) to 20 products per leaf category with the same placeholder images, and a **Tree Depth Demo** branch that reaches level 10 with two products per level, so the depth limit can be shown in a demo.
 - `CatalogSeeder` walks it recursively: a node with `children` is a category (parent = enclosing node); a node with `id` is a product in the enclosing category. Categories are saved one by one, depth first, so each child gets its parent's id.
 - `PriceRangeParser` reads `"$15 - $100"` into `PriceMin = 15`, `PriceMax = 100` (invariant culture); anything else throws `FormatException`. `id` becomes `Slug`; `image` becomes `ImageUrl`. Timestamps come from the injected `TimeProvider`.
 - Idempotent: runs only when there are no categories. One transaction.
-- Result: 7 categories (max depth 3) and 19 products (11 from the brief, 8 added). Depth-first insertion gives the ids used in the docs: Print Products 1, Business 2, Business Essentials 3, Marketing Materials 4, Publishing & Custom 5, Publishing & Stationery 6, Specialty & Custom 7.
+- Result: 17 categories and 100 products: the brief's 7 categories with 80 products (11 from the brief, 69 added) and the 10 demo categories with 20 products. Depth-first insertion gives the ids used in the docs: Print Products 1, Business 2, Business Essentials 3, Marketing Materials 4, Publishing & Custom 5, Publishing & Stationery 6, Specialty & Custom 7; the demo branch follows with ids 8 to 17.
 
 ## 4. Configuration
 - `.env` (git-ignored) with `MSSQL_SA_PASSWORD`; `.env.example` with a demo value that satisfies SQL Server's password policy.

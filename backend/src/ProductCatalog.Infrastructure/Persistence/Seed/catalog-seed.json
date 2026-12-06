@@ -1,168 +1,787 @@
-{
-  "name": "Print Products",
-  "children": [
-    {
-      "name": "Business",
-      "children": [
-        {
-          "name": "Business Essentials",
-          "children": [
-            {
-              "id": "business-cards",
-              "name": "Business Cards",
-              "description": "Business cards in matte, gloss, or soft-touch finish.",
-              "priceRange": "$15 - $100",
-              "image": "https://placehold.co/600x400/png?text=Business+Cards"
-            },
-            {
-              "id": "letterheads",
-              "name": "Letterheads",
-              "description": "Custom letterheads with logo on professional stock.",
-              "priceRange": "$25 - $150",
-              "image": "https://placehold.co/600x400/png?text=Letterheads"
-            },
-            {
-              "id": "envelopes",
-              "name": "Envelopes",
-              "description": "Branded envelopes for correspondence and marketing.",
-              "priceRange": "$20 - $120",
-              "image": "https://placehold.co/600x400/png?text=Envelopes"
-            },
-            {
-              "id": "notepads",
-              "name": "Notepads",
-              "description": "Branded notepads with 25, 50 or 100 sheets per pad.",
-              "priceRange": "$25 - $180",
-              "image": "https://placehold.co/600x400/png?text=Notepads"
-            },
-            {
-              "id": "presentation-folders",
-              "name": "Presentation Folders",
-              "description": "Pocket folders with optional business card slits.",
-              "priceRange": "$60 - $400",
-              "image": "https://placehold.co/600x400/png?text=Presentation+Folders"
-            }
-          ]
-        },
-        {
-          "name": "Marketing Materials",
-          "children": [
-            {
-              "id": "flyers",
-              "name": "Flyers",
-              "description": "Full-color flyers for events, sales, and promos.",
-              "priceRange": "$30 - $250",
-              "image": "https://placehold.co/600x400/png?text=Flyers"
-            },
-            {
-              "id": "brochures",
-              "name": "Brochures",
-              "description": "Tri-fold brochures with custom layouts and finishes.",
-              "priceRange": "$40 - $300",
-              "image": "https://placehold.co/600x400/png?text=Brochures"
-            },
-            {
-              "id": "postcards",
-              "name": "Postcards",
-              "description": "Double-sided postcards for direct mail or handouts.",
-              "priceRange": "$20 - $180",
-              "image": "https://placehold.co/600x400/png?text=Postcards"
-            },
-            {
-              "id": "posters",
-              "name": "Posters",
-              "description": "Posters from 11x17 to 24x36 on gloss or satin paper.",
-              "priceRange": "$20 - $250",
-              "image": "https://placehold.co/600x400/png?text=Posters"
-            },
-            {
-              "id": "door-hangers",
-              "name": "Door Hangers",
-              "description": "Die-cut door hangers on heavy card stock.",
-              "priceRange": "$35 - $220",
-              "image": "https://placehold.co/600x400/png?text=Door+Hangers"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Publishing & Custom",
-      "children": [
-        {
-          "name": "Publishing & Stationery",
-          "children": [
-            {
-              "id": "books",
-              "name": "Books",
-              "description": "Perfect- or spiral-bound books, manuals, and guides.",
-              "priceRange": "$100 - $1000",
-              "image": "https://placehold.co/600x400/png?text=Books"
-            },
-            {
-              "id": "journals",
-              "name": "Journals",
-              "description": "Custom journals with lined or blank pages.",
-              "priceRange": "$45 - $250",
-              "image": "https://placehold.co/600x400/png?text=Journals"
-            },
-            {
-              "id": "calendars",
-              "name": "Calendars",
-              "description": "Wall and desk calendars with custom branding.",
-              "priceRange": "$30 - $220",
-              "image": "https://placehold.co/600x400/png?text=Calendars"
-            },
-            {
-              "id": "notebooks",
-              "name": "Notebooks",
-              "description": "Spiral or perfect-bound notebooks with a custom cover.",
-              "priceRange": "$50 - $500",
-              "image": "https://placehold.co/600x400/png?text=Notebooks"
-            },
-            {
-              "id": "greeting-cards",
-              "name": "Greeting Cards",
-              "description": "Folded greeting cards with matching envelopes.",
-              "priceRange": "$30 - $200",
-              "image": "https://placehold.co/600x400/png?text=Greeting+Cards"
-            }
-          ]
-        },
-        {
-          "name": "Specialty & Custom",
-          "children": [
-            {
-              "id": "certificates",
-              "name": "Certificates",
-              "description": "Award certificates on textured stock with foil.",
-              "priceRange": "$20 - $80",
-              "image": "https://placehold.co/600x400/png?text=Certificates"
-            },
-            {
-              "id": "wall-art",
-              "name": "Wall Art",
-              "description": "Canvas and framed prints for interior decor.",
-              "priceRange": "$60 - $300",
-              "image": "https://placehold.co/600x400/png?text=Wall+Art"
-            },
-            {
-              "id": "stickers",
-              "name": "Stickers",
-              "description": "Die-cut or kiss-cut vinyl stickers in any shape.",
-              "priceRange": "$20 - $150",
-              "image": "https://placehold.co/600x400/png?text=Stickers"
-            },
-            {
-              "id": "banners",
-              "name": "Banners",
-              "description": "Vinyl banners with grommets for indoor or outdoor use.",
-              "priceRange": "$40 - $300",
-              "image": "https://placehold.co/600x400/png?text=Banners"
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
+[
+  {
+    "name": "Print Products",
+    "children": [
+      {
+        "name": "Business",
+        "children": [
+          {
+            "name": "Business Essentials",
+            "children": [
+              {
+                "id": "business-cards",
+                "name": "Business Cards",
+                "description": "Business cards in matte, gloss, or soft-touch finish.",
+                "priceRange": "$15 - $100",
+                "image": "https://placehold.co/600x400/png?text=Business+Cards"
+              },
+              {
+                "id": "letterheads",
+                "name": "Letterheads",
+                "description": "Custom letterheads with logo on professional stock.",
+                "priceRange": "$25 - $150",
+                "image": "https://placehold.co/600x400/png?text=Letterheads"
+              },
+              {
+                "id": "envelopes",
+                "name": "Envelopes",
+                "description": "Branded envelopes for correspondence and marketing.",
+                "priceRange": "$20 - $120",
+                "image": "https://placehold.co/600x400/png?text=Envelopes"
+              },
+              {
+                "id": "notepads",
+                "name": "Notepads",
+                "description": "Branded notepads with 25, 50 or 100 sheets per pad.",
+                "priceRange": "$25 - $180",
+                "image": "https://placehold.co/600x400/png?text=Notepads"
+              },
+              {
+                "id": "presentation-folders",
+                "name": "Presentation Folders",
+                "description": "Pocket folders with optional business card slits.",
+                "priceRange": "$60 - $400",
+                "image": "https://placehold.co/600x400/png?text=Presentation+Folders"
+              },
+              {
+                "id": "rounded-corner-business-cards",
+                "name": "Rounded Corner Business Cards",
+                "description": "Business cards with rounded corners on 16 pt stock.",
+                "priceRange": "$20 - $120",
+                "image": "https://placehold.co/600x400/png?text=Rounded+Corner+Business+Cards"
+              },
+              {
+                "id": "foil-business-cards",
+                "name": "Foil Business Cards",
+                "description": "Business cards with gold, silver or copper foil accents.",
+                "priceRange": "$45 - $250",
+                "image": "https://placehold.co/600x400/png?text=Foil+Business+Cards"
+              },
+              {
+                "id": "plastic-business-cards",
+                "name": "Plastic Business Cards",
+                "description": "Durable frosted or clear plastic business cards.",
+                "priceRange": "$60 - $300",
+                "image": "https://placehold.co/600x400/png?text=Plastic+Business+Cards"
+              },
+              {
+                "id": "folded-business-cards",
+                "name": "Folded Business Cards",
+                "description": "Tent-fold business cards with room for a map or a menu.",
+                "priceRange": "$35 - $180",
+                "image": "https://placehold.co/600x400/png?text=Folded+Business+Cards"
+              },
+              {
+                "id": "appointment-cards",
+                "name": "Appointment Cards",
+                "description": "Appointment reminder cards with a writable back.",
+                "priceRange": "$20 - $110",
+                "image": "https://placehold.co/600x400/png?text=Appointment+Cards"
+              },
+              {
+                "id": "loyalty-cards",
+                "name": "Loyalty Cards",
+                "description": "Punch and stamp loyalty cards for repeat customers.",
+                "priceRange": "$20 - $120",
+                "image": "https://placehold.co/600x400/png?text=Loyalty+Cards"
+              },
+              {
+                "id": "compliment-slips",
+                "name": "Compliment Slips",
+                "description": "Compliment slips that match your letterhead.",
+                "priceRange": "$30 - $150",
+                "image": "https://placehold.co/600x400/png?text=Compliment+Slips"
+              },
+              {
+                "id": "carbonless-forms",
+                "name": "Carbonless Forms",
+                "description": "Two- and three-part carbonless forms, numbered on request.",
+                "priceRange": "$70 - $450",
+                "image": "https://placehold.co/600x400/png?text=Carbonless+Forms"
+              },
+              {
+                "id": "invoice-books",
+                "name": "Invoice Books",
+                "description": "Bound invoice books with sequential numbering.",
+                "priceRange": "$55 - $300",
+                "image": "https://placehold.co/600x400/png?text=Invoice+Books"
+              },
+              {
+                "id": "name-badges",
+                "name": "Name Badges",
+                "description": "Printed name badges with pin or magnet backs.",
+                "priceRange": "$25 - $160",
+                "image": "https://placehold.co/600x400/png?text=Name+Badges"
+              },
+              {
+                "id": "rubber-stamps",
+                "name": "Rubber Stamps",
+                "description": "Self-inking stamps with your logo or address.",
+                "priceRange": "$20 - $90",
+                "image": "https://placehold.co/600x400/png?text=Rubber+Stamps"
+              },
+              {
+                "id": "window-envelopes",
+                "name": "Window Envelopes",
+                "description": "Envelopes with a window for addressed letters.",
+                "priceRange": "$40 - $260",
+                "image": "https://placehold.co/600x400/png?text=Window+Envelopes"
+              },
+              {
+                "id": "branded-sticky-notes",
+                "name": "Branded Sticky Notes",
+                "description": "Sticky note pads printed with your logo.",
+                "priceRange": "$45 - $280",
+                "image": "https://placehold.co/600x400/png?text=Branded+Sticky+Notes"
+              },
+              {
+                "id": "employee-id-cards",
+                "name": "Employee ID Cards",
+                "description": "PVC ID cards printed in full color.",
+                "priceRange": "$40 - $220",
+                "image": "https://placehold.co/600x400/png?text=Employee+ID+Cards"
+              },
+              {
+                "id": "mailing-labels",
+                "name": "Mailing Labels",
+                "description": "Return address and shipping labels on sheets or rolls.",
+                "priceRange": "$25 - $140",
+                "image": "https://placehold.co/600x400/png?text=Mailing+Labels"
+              }
+            ]
+          },
+          {
+            "name": "Marketing Materials",
+            "children": [
+              {
+                "id": "flyers",
+                "name": "Flyers",
+                "description": "Full-color flyers for events, sales, and promos.",
+                "priceRange": "$30 - $250",
+                "image": "https://placehold.co/600x400/png?text=Flyers"
+              },
+              {
+                "id": "brochures",
+                "name": "Brochures",
+                "description": "Tri-fold brochures with custom layouts and finishes.",
+                "priceRange": "$40 - $300",
+                "image": "https://placehold.co/600x400/png?text=Brochures"
+              },
+              {
+                "id": "postcards",
+                "name": "Postcards",
+                "description": "Double-sided postcards for direct mail or handouts.",
+                "priceRange": "$20 - $180",
+                "image": "https://placehold.co/600x400/png?text=Postcards"
+              },
+              {
+                "id": "posters",
+                "name": "Posters",
+                "description": "Posters from 11x17 to 24x36 on gloss or satin paper.",
+                "priceRange": "$20 - $250",
+                "image": "https://placehold.co/600x400/png?text=Posters"
+              },
+              {
+                "id": "door-hangers",
+                "name": "Door Hangers",
+                "description": "Die-cut door hangers on heavy card stock.",
+                "priceRange": "$35 - $220",
+                "image": "https://placehold.co/600x400/png?text=Door+Hangers"
+              },
+              {
+                "id": "rack-cards",
+                "name": "Rack Cards",
+                "description": "4x9 rack cards for display stands and counters.",
+                "priceRange": "$30 - $200",
+                "image": "https://placehold.co/600x400/png?text=Rack+Cards"
+              },
+              {
+                "id": "tri-fold-brochures",
+                "name": "Tri-fold Brochures",
+                "description": "Letter-size brochures folded in three panels.",
+                "priceRange": "$60 - $380",
+                "image": "https://placehold.co/600x400/png?text=Tri-fold+Brochures"
+              },
+              {
+                "id": "booklets",
+                "name": "Booklets",
+                "description": "Saddle-stitched booklets from 8 to 48 pages.",
+                "priceRange": "$120 - $900",
+                "image": "https://placehold.co/600x400/png?text=Booklets"
+              },
+              {
+                "id": "catalogs",
+                "name": "Catalogs",
+                "description": "Perfect-bound product catalogs with a gloss cover.",
+                "priceRange": "$250 - $1800",
+                "image": "https://placehold.co/600x400/png?text=Catalogs"
+              },
+              {
+                "id": "menus",
+                "name": "Menus",
+                "description": "Restaurant menus, laminated or on heavy card stock.",
+                "priceRange": "$40 - $260",
+                "image": "https://placehold.co/600x400/png?text=Menus"
+              },
+              {
+                "id": "table-tents",
+                "name": "Table Tents",
+                "description": "Folded table tents for promotions and events.",
+                "priceRange": "$25 - $150",
+                "image": "https://placehold.co/600x400/png?text=Table+Tents"
+              },
+              {
+                "id": "sell-sheets",
+                "name": "Sell Sheets",
+                "description": "Single-page product sheets on premium paper.",
+                "priceRange": "$30 - $190",
+                "image": "https://placehold.co/600x400/png?text=Sell+Sheets"
+              },
+              {
+                "id": "eddm-postcards",
+                "name": "EDDM Postcards",
+                "description": "Every Door Direct Mail postcards sized for USPS routes.",
+                "priceRange": "$90 - $600",
+                "image": "https://placehold.co/600x400/png?text=EDDM+Postcards"
+              },
+              {
+                "id": "event-tickets",
+                "name": "Event Tickets",
+                "description": "Numbered event tickets with tear-off stubs.",
+                "priceRange": "$35 - $220",
+                "image": "https://placehold.co/600x400/png?text=Event+Tickets"
+              },
+              {
+                "id": "coupons",
+                "name": "Coupons",
+                "description": "Perforated coupons and promo cards.",
+                "priceRange": "$25 - $160",
+                "image": "https://placehold.co/600x400/png?text=Coupons"
+              },
+              {
+                "id": "newsletters",
+                "name": "Newsletters",
+                "description": "Folded newsletters printed in full color.",
+                "priceRange": "$60 - $420",
+                "image": "https://placehold.co/600x400/png?text=Newsletters"
+              },
+              {
+                "id": "mail-inserts",
+                "name": "Mail Inserts",
+                "description": "Package and mail inserts in any size.",
+                "priceRange": "$30 - $200",
+                "image": "https://placehold.co/600x400/png?text=Mail+Inserts"
+              },
+              {
+                "id": "bookmarks",
+                "name": "Bookmarks",
+                "description": "Promotional bookmarks with optional tassels.",
+                "priceRange": "$20 - $120",
+                "image": "https://placehold.co/600x400/png?text=Bookmarks"
+              },
+              {
+                "id": "hang-tags",
+                "name": "Hang Tags",
+                "description": "Product hang tags with drilled holes and strings.",
+                "priceRange": "$30 - $180",
+                "image": "https://placehold.co/600x400/png?text=Hang+Tags"
+              },
+              {
+                "id": "trading-cards",
+                "name": "Trading Cards",
+                "description": "Custom trading cards with a gloss or matte coating.",
+                "priceRange": "$40 - $250",
+                "image": "https://placehold.co/600x400/png?text=Trading+Cards"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Publishing & Custom",
+        "children": [
+          {
+            "name": "Publishing & Stationery",
+            "children": [
+              {
+                "id": "books",
+                "name": "Books",
+                "description": "Perfect- or spiral-bound books, manuals, and guides.",
+                "priceRange": "$100 - $1000",
+                "image": "https://placehold.co/600x400/png?text=Books"
+              },
+              {
+                "id": "journals",
+                "name": "Journals",
+                "description": "Custom journals with lined or blank pages.",
+                "priceRange": "$45 - $250",
+                "image": "https://placehold.co/600x400/png?text=Journals"
+              },
+              {
+                "id": "calendars",
+                "name": "Calendars",
+                "description": "Wall and desk calendars with custom branding.",
+                "priceRange": "$30 - $220",
+                "image": "https://placehold.co/600x400/png?text=Calendars"
+              },
+              {
+                "id": "notebooks",
+                "name": "Notebooks",
+                "description": "Spiral or perfect-bound notebooks with a custom cover.",
+                "priceRange": "$50 - $500",
+                "image": "https://placehold.co/600x400/png?text=Notebooks"
+              },
+              {
+                "id": "greeting-cards",
+                "name": "Greeting Cards",
+                "description": "Folded greeting cards with matching envelopes.",
+                "priceRange": "$30 - $200",
+                "image": "https://placehold.co/600x400/png?text=Greeting+Cards"
+              },
+              {
+                "id": "hardcover-books",
+                "name": "Hardcover Books",
+                "description": "Case-bound hardcover books with a printed cover.",
+                "priceRange": "$200 - $1500",
+                "image": "https://placehold.co/600x400/png?text=Hardcover+Books"
+              },
+              {
+                "id": "comic-books",
+                "name": "Comic Books",
+                "description": "Saddle-stitched comics on bright white paper.",
+                "priceRange": "$120 - $800",
+                "image": "https://placehold.co/600x400/png?text=Comic+Books"
+              },
+              {
+                "id": "workbooks",
+                "name": "Workbooks",
+                "description": "Coil-bound workbooks with write-in pages.",
+                "priceRange": "$90 - $600",
+                "image": "https://placehold.co/600x400/png?text=Workbooks"
+              },
+              {
+                "id": "yearbooks",
+                "name": "Yearbooks",
+                "description": "School and company yearbooks with hard or soft covers.",
+                "priceRange": "$400 - $2500",
+                "image": "https://placehold.co/600x400/png?text=Yearbooks"
+              },
+              {
+                "id": "photo-books",
+                "name": "Photo Books",
+                "description": "Lay-flat photo books on premium photo paper.",
+                "priceRange": "$60 - $350",
+                "image": "https://placehold.co/600x400/png?text=Photo+Books"
+              },
+              {
+                "id": "planners",
+                "name": "Planners",
+                "description": "Daily and weekly planners with a custom cover.",
+                "priceRange": "$45 - $280",
+                "image": "https://placehold.co/600x400/png?text=Planners"
+              },
+              {
+                "id": "wall-calendars",
+                "name": "Wall Calendars",
+                "description": "Twelve-month wall calendars with a hanging hole.",
+                "priceRange": "$40 - $260",
+                "image": "https://placehold.co/600x400/png?text=Wall+Calendars"
+              },
+              {
+                "id": "desk-calendars",
+                "name": "Desk Calendars",
+                "description": "Easel-back desk calendars for every month.",
+                "priceRange": "$35 - $220",
+                "image": "https://placehold.co/600x400/png?text=Desk+Calendars"
+              },
+              {
+                "id": "recipe-books",
+                "name": "Recipe Books",
+                "description": "Spiral-bound recipe books that lie flat.",
+                "priceRange": "$60 - $380",
+                "image": "https://placehold.co/600x400/png?text=Recipe+Books"
+              },
+              {
+                "id": "event-programs",
+                "name": "Event Programs",
+                "description": "Event and theater programs, folded or stapled.",
+                "priceRange": "$45 - $300",
+                "image": "https://placehold.co/600x400/png?text=Event+Programs"
+              },
+              {
+                "id": "manuals",
+                "name": "Manuals",
+                "description": "Training and product manuals with tabbed sections.",
+                "priceRange": "$80 - $550",
+                "image": "https://placehold.co/600x400/png?text=Manuals"
+              },
+              {
+                "id": "sketchbooks",
+                "name": "Sketchbooks",
+                "description": "Blank sketchbooks on heavy drawing paper.",
+                "priceRange": "$40 - $240",
+                "image": "https://placehold.co/600x400/png?text=Sketchbooks"
+              },
+              {
+                "id": "guest-books",
+                "name": "Guest Books",
+                "description": "Hardcover guest books for weddings and events.",
+                "priceRange": "$50 - $260",
+                "image": "https://placehold.co/600x400/png?text=Guest+Books"
+              },
+              {
+                "id": "thank-you-cards",
+                "name": "Thank You Cards",
+                "description": "Flat or folded thank-you cards with envelopes.",
+                "priceRange": "$25 - $160",
+                "image": "https://placehold.co/600x400/png?text=Thank+You+Cards"
+              },
+              {
+                "id": "invitations",
+                "name": "Invitations",
+                "description": "Invitations with envelopes, flat or folded.",
+                "priceRange": "$35 - $240",
+                "image": "https://placehold.co/600x400/png?text=Invitations"
+              }
+            ]
+          },
+          {
+            "name": "Specialty & Custom",
+            "children": [
+              {
+                "id": "certificates",
+                "name": "Certificates",
+                "description": "Award certificates on textured stock with foil.",
+                "priceRange": "$20 - $80",
+                "image": "https://placehold.co/600x400/png?text=Certificates"
+              },
+              {
+                "id": "wall-art",
+                "name": "Wall Art",
+                "description": "Canvas and framed prints for interior decor.",
+                "priceRange": "$60 - $300",
+                "image": "https://placehold.co/600x400/png?text=Wall+Art"
+              },
+              {
+                "id": "stickers",
+                "name": "Stickers",
+                "description": "Die-cut or kiss-cut vinyl stickers in any shape.",
+                "priceRange": "$20 - $150",
+                "image": "https://placehold.co/600x400/png?text=Stickers"
+              },
+              {
+                "id": "banners",
+                "name": "Banners",
+                "description": "Vinyl banners with grommets for indoor or outdoor use.",
+                "priceRange": "$40 - $300",
+                "image": "https://placehold.co/600x400/png?text=Banners"
+              },
+              {
+                "id": "diplomas",
+                "name": "Diplomas",
+                "description": "Diplomas on parchment stock with foil seals.",
+                "priceRange": "$30 - $200",
+                "image": "https://placehold.co/600x400/png?text=Diplomas"
+              },
+              {
+                "id": "gift-certificates",
+                "name": "Gift Certificates",
+                "description": "Numbered gift certificates with security features.",
+                "priceRange": "$30 - $190",
+                "image": "https://placehold.co/600x400/png?text=Gift+Certificates"
+              },
+              {
+                "id": "canvas-prints",
+                "name": "Canvas Prints",
+                "description": "Gallery-wrapped canvas prints, ready to hang.",
+                "priceRange": "$45 - $350",
+                "image": "https://placehold.co/600x400/png?text=Canvas+Prints"
+              },
+              {
+                "id": "metal-prints",
+                "name": "Metal Prints",
+                "description": "Photos printed on aluminum panels.",
+                "priceRange": "$60 - $450",
+                "image": "https://placehold.co/600x400/png?text=Metal+Prints"
+              },
+              {
+                "id": "acrylic-prints",
+                "name": "Acrylic Prints",
+                "description": "Face-mounted acrylic prints with a glossy finish.",
+                "priceRange": "$80 - $600",
+                "image": "https://placehold.co/600x400/png?text=Acrylic+Prints"
+              },
+              {
+                "id": "yard-signs",
+                "name": "Yard Signs",
+                "description": "Corrugated plastic yard signs with wire stakes.",
+                "priceRange": "$25 - $180",
+                "image": "https://placehold.co/600x400/png?text=Yard+Signs"
+              },
+              {
+                "id": "foam-board-signs",
+                "name": "Foam Board Signs",
+                "description": "Lightweight foam board signs for indoor displays.",
+                "priceRange": "$30 - $200",
+                "image": "https://placehold.co/600x400/png?text=Foam+Board+Signs"
+              },
+              {
+                "id": "window-decals",
+                "name": "Window Decals",
+                "description": "Removable window decals in clear or white vinyl.",
+                "priceRange": "$25 - $170",
+                "image": "https://placehold.co/600x400/png?text=Window+Decals"
+              },
+              {
+                "id": "floor-graphics",
+                "name": "Floor Graphics",
+                "description": "Anti-slip floor graphics for stores and events.",
+                "priceRange": "$50 - $320",
+                "image": "https://placehold.co/600x400/png?text=Floor+Graphics"
+              },
+              {
+                "id": "car-magnets",
+                "name": "Car Magnets",
+                "description": "Vehicle magnets cut to any shape.",
+                "priceRange": "$35 - $210",
+                "image": "https://placehold.co/600x400/png?text=Car+Magnets"
+              },
+              {
+                "id": "product-labels",
+                "name": "Product Labels",
+                "description": "Product labels on rolls, waterproof or paper.",
+                "priceRange": "$30 - $240",
+                "image": "https://placehold.co/600x400/png?text=Product+Labels"
+              },
+              {
+                "id": "retractable-banners",
+                "name": "Retractable Banners",
+                "description": "Pull-up banner stands with a carrying case.",
+                "priceRange": "$90 - $450",
+                "image": "https://placehold.co/600x400/png?text=Retractable+Banners"
+              },
+              {
+                "id": "table-covers",
+                "name": "Table Covers",
+                "description": "Printed table covers for trade shows.",
+                "priceRange": "$120 - $500",
+                "image": "https://placehold.co/600x400/png?text=Table+Covers"
+              },
+              {
+                "id": "custom-puzzles",
+                "name": "Custom Puzzles",
+                "description": "Jigsaw puzzles printed from your artwork.",
+                "priceRange": "$30 - $150",
+                "image": "https://placehold.co/600x400/png?text=Custom+Puzzles"
+              },
+              {
+                "id": "temporary-tattoos",
+                "name": "Temporary Tattoos",
+                "description": "Skin-safe temporary tattoos for events.",
+                "priceRange": "$25 - $140",
+                "image": "https://placehold.co/600x400/png?text=Temporary+Tattoos"
+              },
+              {
+                "id": "mouse-pads",
+                "name": "Mouse Pads",
+                "description": "Full-color mouse pads with a rubber base.",
+                "priceRange": "$20 - $120",
+                "image": "https://placehold.co/600x400/png?text=Mouse+Pads"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tree Depth Demo",
+    "children": [
+      {
+        "id": "depth-l1-cards",
+        "name": "Level 1 Demo Cards",
+        "description": "Demo product in 'Tree Depth Demo' (level 1 of 10), for showing the depth limit.",
+        "priceRange": "$10 - $50",
+        "image": "https://placehold.co/600x400/png?text=Level+1+Demo+Cards"
+      },
+      {
+        "id": "depth-l1-flyers",
+        "name": "Level 1 Demo Flyers",
+        "description": "Demo product in 'Tree Depth Demo' (level 1 of 10), for showing the depth limit.",
+        "priceRange": "$15 - $80",
+        "image": "https://placehold.co/600x400/png?text=Level+1+Demo+Flyers"
+      },
+      {
+        "name": "Tree Depth Level 2",
+        "children": [
+          {
+            "id": "depth-l2-cards",
+            "name": "Level 2 Demo Cards",
+            "description": "Demo product in 'Tree Depth Level 2' (level 2 of 10), for showing the depth limit.",
+            "priceRange": "$10 - $50",
+            "image": "https://placehold.co/600x400/png?text=Level+2+Demo+Cards"
+          },
+          {
+            "id": "depth-l2-flyers",
+            "name": "Level 2 Demo Flyers",
+            "description": "Demo product in 'Tree Depth Level 2' (level 2 of 10), for showing the depth limit.",
+            "priceRange": "$15 - $80",
+            "image": "https://placehold.co/600x400/png?text=Level+2+Demo+Flyers"
+          },
+          {
+            "name": "Tree Depth Level 3",
+            "children": [
+              {
+                "id": "depth-l3-cards",
+                "name": "Level 3 Demo Cards",
+                "description": "Demo product in 'Tree Depth Level 3' (level 3 of 10), for showing the depth limit.",
+                "priceRange": "$10 - $50",
+                "image": "https://placehold.co/600x400/png?text=Level+3+Demo+Cards"
+              },
+              {
+                "id": "depth-l3-flyers",
+                "name": "Level 3 Demo Flyers",
+                "description": "Demo product in 'Tree Depth Level 3' (level 3 of 10), for showing the depth limit.",
+                "priceRange": "$15 - $80",
+                "image": "https://placehold.co/600x400/png?text=Level+3+Demo+Flyers"
+              },
+              {
+                "name": "Tree Depth Level 4",
+                "children": [
+                  {
+                    "id": "depth-l4-cards",
+                    "name": "Level 4 Demo Cards",
+                    "description": "Demo product in 'Tree Depth Level 4' (level 4 of 10), for showing the depth limit.",
+                    "priceRange": "$10 - $50",
+                    "image": "https://placehold.co/600x400/png?text=Level+4+Demo+Cards"
+                  },
+                  {
+                    "id": "depth-l4-flyers",
+                    "name": "Level 4 Demo Flyers",
+                    "description": "Demo product in 'Tree Depth Level 4' (level 4 of 10), for showing the depth limit.",
+                    "priceRange": "$15 - $80",
+                    "image": "https://placehold.co/600x400/png?text=Level+4+Demo+Flyers"
+                  },
+                  {
+                    "name": "Tree Depth Level 5",
+                    "children": [
+                      {
+                        "id": "depth-l5-cards",
+                        "name": "Level 5 Demo Cards",
+                        "description": "Demo product in 'Tree Depth Level 5' (level 5 of 10), for showing the depth limit.",
+                        "priceRange": "$10 - $50",
+                        "image": "https://placehold.co/600x400/png?text=Level+5+Demo+Cards"
+                      },
+                      {
+                        "id": "depth-l5-flyers",
+                        "name": "Level 5 Demo Flyers",
+                        "description": "Demo product in 'Tree Depth Level 5' (level 5 of 10), for showing the depth limit.",
+                        "priceRange": "$15 - $80",
+                        "image": "https://placehold.co/600x400/png?text=Level+5+Demo+Flyers"
+                      },
+                      {
+                        "name": "Tree Depth Level 6",
+                        "children": [
+                          {
+                            "id": "depth-l6-cards",
+                            "name": "Level 6 Demo Cards",
+                            "description": "Demo product in 'Tree Depth Level 6' (level 6 of 10), for showing the depth limit.",
+                            "priceRange": "$10 - $50",
+                            "image": "https://placehold.co/600x400/png?text=Level+6+Demo+Cards"
+                          },
+                          {
+                            "id": "depth-l6-flyers",
+                            "name": "Level 6 Demo Flyers",
+                            "description": "Demo product in 'Tree Depth Level 6' (level 6 of 10), for showing the depth limit.",
+                            "priceRange": "$15 - $80",
+                            "image": "https://placehold.co/600x400/png?text=Level+6+Demo+Flyers"
+                          },
+                          {
+                            "name": "Tree Depth Level 7",
+                            "children": [
+                              {
+                                "id": "depth-l7-cards",
+                                "name": "Level 7 Demo Cards",
+                                "description": "Demo product in 'Tree Depth Level 7' (level 7 of 10), for showing the depth limit.",
+                                "priceRange": "$10 - $50",
+                                "image": "https://placehold.co/600x400/png?text=Level+7+Demo+Cards"
+                              },
+                              {
+                                "id": "depth-l7-flyers",
+                                "name": "Level 7 Demo Flyers",
+                                "description": "Demo product in 'Tree Depth Level 7' (level 7 of 10), for showing the depth limit.",
+                                "priceRange": "$15 - $80",
+                                "image": "https://placehold.co/600x400/png?text=Level+7+Demo+Flyers"
+                              },
+                              {
+                                "name": "Tree Depth Level 8",
+                                "children": [
+                                  {
+                                    "id": "depth-l8-cards",
+                                    "name": "Level 8 Demo Cards",
+                                    "description": "Demo product in 'Tree Depth Level 8' (level 8 of 10), for showing the depth limit.",
+                                    "priceRange": "$10 - $50",
+                                    "image": "https://placehold.co/600x400/png?text=Level+8+Demo+Cards"
+                                  },
+                                  {
+                                    "id": "depth-l8-flyers",
+                                    "name": "Level 8 Demo Flyers",
+                                    "description": "Demo product in 'Tree Depth Level 8' (level 8 of 10), for showing the depth limit.",
+                                    "priceRange": "$15 - $80",
+                                    "image": "https://placehold.co/600x400/png?text=Level+8+Demo+Flyers"
+                                  },
+                                  {
+                                    "name": "Tree Depth Level 9",
+                                    "children": [
+                                      {
+                                        "id": "depth-l9-cards",
+                                        "name": "Level 9 Demo Cards",
+                                        "description": "Demo product in 'Tree Depth Level 9' (level 9 of 10), for showing the depth limit.",
+                                        "priceRange": "$10 - $50",
+                                        "image": "https://placehold.co/600x400/png?text=Level+9+Demo+Cards"
+                                      },
+                                      {
+                                        "id": "depth-l9-flyers",
+                                        "name": "Level 9 Demo Flyers",
+                                        "description": "Demo product in 'Tree Depth Level 9' (level 9 of 10), for showing the depth limit.",
+                                        "priceRange": "$15 - $80",
+                                        "image": "https://placehold.co/600x400/png?text=Level+9+Demo+Flyers"
+                                      },
+                                      {
+                                        "name": "Tree Depth Level 10",
+                                        "children": [
+                                          {
+                                            "id": "depth-l10-cards",
+                                            "name": "Level 10 Demo Cards",
+                                            "description": "Demo product in 'Tree Depth Level 10' (level 10 of 10), for showing the depth limit.",
+                                            "priceRange": "$10 - $50",
+                                            "image": "https://placehold.co/600x400/png?text=Level+10+Demo+Cards"
+                                          },
+                                          {
+                                            "id": "depth-l10-flyers",
+                                            "name": "Level 10 Demo Flyers",
+                                            "description": "Demo product in 'Tree Depth Level 10' (level 10 of 10), for showing the depth limit.",
+                                            "priceRange": "$15 - $80",
+                                            "image": "https://placehold.co/600x400/png?text=Level+10+Demo+Flyers"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

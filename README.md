@@ -28,7 +28,7 @@ cp .env.example .env        # demo SA password for a local machine only
 docker compose up --build
 ```
 
-The first start builds the images, creates the database and loads the sample catalog: the brief's 7 categories and 11 products, plus 8 more products so the storefront has more to filter.
+The first start builds the images, creates the database and loads the sample catalog: 17 categories and 100 products. That is the brief's catalog with more products in each category, plus a **Tree Depth Demo** branch that goes down to level 10, the maximum, with two products per level: try adding a subcategory to "Tree Depth Level 10" in the admin to see the limit.
 
 | What | URL |
 | --- | --- |

@@ -152,7 +152,7 @@ Integration, persistence (`IntegrationTests/Persistence/`):
 - `ListAsync_FiltersByCategoryIdsAndSearch_OrderedByName`, `ListAsync_WithEmptyCategoryIds_ReturnsNothing` (AC-10)
 
 Integration, HTTP (`IntegrationTests/Api/ProductsApiTests.cs`):
-- `GetProducts_WithBusinessAndSpecialty_ReturnsFourteenSeededProducts` (AC-10, uses the seed)
+- `GetProducts_WithBusinessAndSpecialty_ReturnsSixtySeededProducts` (AC-10, uses the seed)
 - `GetProducts_WithoutFilter_ReturnsAllSeededProducts` (AC-10)
 - `GetProduct_ReturnsCategoryPath` (AC-11)
 - `PostProduct_DuplicateSlug_Returns409` (AC-7)

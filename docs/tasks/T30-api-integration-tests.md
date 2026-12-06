@@ -34,7 +34,7 @@ Prove the HTTP contract end to end against a real SQL Server container: status c
 - `PostProduct_DuplicateSlug_Returns409` (AC-7)
 - `PutProductCategory_MovesProduct` (AC-8)
 - `GetTree_ReturnsSeededHierarchyWithTotals` (AC-9, AC-13)
-- `GetProducts_WithBusinessAndSpecialty_ReturnsFourteenSeededProducts`, `GetProducts_WithoutFilter_ReturnsAllSeededProducts` (AC-10)
+- `GetProducts_WithBusinessAndSpecialty_ReturnsSixtySeededProducts`, `GetProducts_WithoutFilter_ReturnsAllSeededProducts` (AC-10)
 - `GetProduct_ReturnsCategoryPath` (AC-11)
 
 These exercise code that already exists, so "red" here means each test is first run against a deliberately wrong expectation (or a temporarily broken rule) to prove it can fail.

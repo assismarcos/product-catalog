@@ -18,7 +18,7 @@ Components come from Element Plus (ADR-0007). `styles/element-theme.css` maps th
 
 | DESIGN-hp.md | Element Plus / element used |
 | --- | --- |
-| `utility-strip` (ink, 36px) | Plain header: "Shop / Admin" switch |
+| `utility-strip` (ink, 36px) | Plain header: "Shop / Admin" switch; pinned to the top together with the nav bar (T61) |
 | `nav-bar-top` (64px, hairline bottom) | Plain header: brand + `el-input` search (storefront) |
 | `footer-dark` (ink) | Fixed 28px status bar at the bottom of the window; the page keeps room for it (T60) |
 | `button-primary` (blue, 4px, uppercase) | `el-button type="primary"`, one per view: "Show N products", "Add product", "Create / Save" in dialogs |
