@@ -1,0 +1,55 @@
+/* Design tokens from docs/DESIGN-hp.md for the page chrome; element-theme.css maps the same values onto Element Plus. */
+:root {
+  /* Brand */
+  --primary: #024ad8;
+  --primary-bright: #296ef9;
+  --primary-deep: #0e3191;
+  --primary-soft: #c9e0fc;
+
+  /* Text and surfaces */
+  --ink: #1a1a1a;
+  --on-ink: #ffffff;
+  --charcoal: #3d3d3d;
+  --graphite: #636363;
+  --canvas: #ffffff;
+  --cloud: #f7f7f7;
+  --fog: #e8e8e8;
+  --steel: #c2c2c2;
+  --hairline: #e8e8e8;
+  --error: #b3262b;
+
+  /* Shape: sharp controls, soft containers */
+  --r-sm: 3px;
+  --r-md: 4px;
+  --r-lg: 8px;
+  --r-xl: 16px;
+  --r-pill: 9999px;
+
+  /* Depth: Soft Lift for cards, Floating for overlays */
+  --lift: 0 2px 8px rgba(26, 26, 26, 0.08);
+  --floating: 0 8px 24px rgba(26, 26, 26, 0.12);
+
+  /* Spacing (8px base) */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-xxl: 32px;
+  --space-section: 80px;
+
+  /* Type: Manrope stands in for Forma DJR Micro */
+  --font: "Manrope", Arial, sans-serif;
+
+  /* Chrome */
+  --utility-height: 36px;
+  --nav-height: 64px;
+  --content-max-width: 1366px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --nav-height: 56px;
+  }
+}

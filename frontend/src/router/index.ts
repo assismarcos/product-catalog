@@ -8,6 +8,11 @@ const router = createRouter({
       name: 'storefront',
       component: () => import('@/views/StorefrontView.vue'),
     },
+    {
+      path: '/admin',
+      name: 'admin',
+      component: () => import('@/views/AdminView.vue'),
+    },
   ],
 })
 
