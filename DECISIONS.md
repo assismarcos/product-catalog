@@ -70,7 +70,7 @@ Found in the final review and left as they are, because each one is small and no
 2. Optimistic concurrency (`rowversion`) and serialized tree writes.
 3. Drag-and-drop in the admin tree, with the Move dialog kept as the accessible fallback.
 4. Pagination and sorting on the product list.
-5. End-to-end tests (Playwright) for the main flows and a CI pipeline running every gate.
+5. End-to-end tests (Playwright) for the main flows, added to the CI workflow (which already runs every other gate), and a deployment pipeline.
 
 ## Production readiness
 

@@ -20,6 +20,7 @@ Everything in the repository is written in English: code, identifiers, comments,
   - `tests/`: `ProductCatalog.UnitTests` (Domain + Application), `ProductCatalog.IntegrationTests` (Testcontainers, plus pure tests of Infrastructure and Api helpers)
 - `frontend/` — Vue 3 + Vite + TypeScript: `src/api`, `composables`, `components`, `views`, `styles`
 - `docs/` — spec, design, adr, tasks, genai, ui-prototypes, DESIGN-hp.md, architecture.md, api.md, improvements.md
+- `.github/workflows/ci.yml` — CI on GitHub Actions: backend, frontend and Docker image builds
 - Root: `global.json` (SDK roll-forward, Microsoft.Testing.Platform runner), `dotnet-tools.json` (local dotnet-ef), `.gitattributes` (LF), `.editorconfig`, `docker-compose.yml`, `.env.example`, `README.md`, `DECISIONS.md`
 
 ## Commands

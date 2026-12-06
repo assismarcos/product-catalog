@@ -66,7 +66,7 @@ What must change before real users touch it, grouped by risk.
 - Automated backups and a tested restore; point-in-time recovery on managed SQL (Azure SQL / RDS).
 
 ### Operations
-- CI/CD: build, unit + integration tests (Testcontainers runs in CI), lint, image build, vulnerability scan, deploy to staging then production.
+- CI/CD: build, unit + integration tests (Testcontainers runs in CI), lint and image build already run in GitHub Actions (T62); still missing: vulnerability scan, image publishing and deploy to staging then production.
 - Structured logging with correlation ids, metrics and traces through OpenTelemetry to a backend (Application Insights, Grafana, Datadog).
 - Readiness vs. liveness health checks; alerts on error rate and latency.
 - Managed hosting: container app / App Service / ECS for the API, static hosting + CDN for the SPA, managed SQL Server.

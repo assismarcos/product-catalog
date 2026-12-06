@@ -22,6 +22,7 @@ One file per unit of work. Each file has the same sections: header (phase, estim
 | [T52](T52-final-review.md) Final review | 5 Delivery | 10 min | all | — |
 | [T60](T60-review-adjustments.md) Review adjustments | After delivery | 20 min | T52 | — |
 | [T61](T61-fixed-header-and-larger-seed.md) Fixed header and larger seed | After delivery | 30 min | T60 | — |
+| [T62](T62-ci-workflow.md) CI workflow | After delivery | 15 min | T61 | — |
 
 ```mermaid
 flowchart LR
