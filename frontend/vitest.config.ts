@@ -9,6 +9,9 @@ export default mergeConfig(
       environment: 'jsdom',
       exclude: [...configDefaults.exclude, 'e2e/**'],
       root: fileURLToPath(new URL('./', import.meta.url)),
+      // Element Plus loaded as plain Node ESM gets async-validator's module object instead of its class,
+      // so every el-form rule passes silently in tests; transforming it through Vite fixes the import.
+      server: { deps: { inline: ['element-plus'] } },
     },
   }),
 )
