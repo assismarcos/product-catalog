@@ -20,6 +20,7 @@ Components come from Element Plus (ADR-0007). `styles/element-theme.css` maps th
 | --- | --- |
 | `utility-strip` (ink, 36px) | Plain header: "Shop / Admin" switch |
 | `nav-bar-top` (64px, hairline bottom) | Plain header: brand + `el-input` search (storefront) |
+| `footer-dark` (ink) | Fixed 28px status bar at the bottom of the window; the page keeps room for it (T60) |
 | `button-primary` (blue, 4px, uppercase) | `el-button type="primary"`, one per view: "Show N products", "Add product", "Create / Save" in dialogs |
 | `button-outline-ink` | `el-button` default / `plain`: "View details", Rename, Move, Cancel |
 | `card-product` (16px radius, Soft Lift) | `el-card shadow="always"`: product cards, tree panel, admin detail panel |
@@ -45,7 +46,7 @@ Tree behavior: `el-tree show-checkbox` with the total product count per node. Ch
 ### Admin
 | Breakpoint | Layout |
 | --- | --- |
-| ≥ 768 px | Left `el-tree` panel (340 px, `highlight-current`) with "New category"; right panel with `el-breadcrumb`, name, "Level n of 10" meter, Rename / Move / Delete, subcategory buttons ("Add subcategory" disabled at level 10 with an `el-tooltip`), `el-table` of products (thumb, name, code, price, edit / move / delete). |
+| ≥ 768 px | Left `el-tree` panel (340 px, `highlight-current`) with "New category"; right panel with `el-breadcrumb` (path from the top level to the selected category; ancestors are links, the selected category is the last item), name, "Level n of 10" meter, Rename / Move / Delete, subcategory buttons ("Add subcategory" disabled at level 10 with an `el-tooltip`), `el-table` of products (thumb, name, code, price, edit / move / delete). |
 | < 768 px | Tree is its own screen; tapping a category drills into the detail screen with "All categories" back button. Table rows become cards. Dialogs open `fullscreen`. |
 
 Dialogs (`el-dialog` + `el-form` with rules):

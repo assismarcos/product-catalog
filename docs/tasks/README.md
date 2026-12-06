@@ -20,6 +20,7 @@ One file per unit of work. Each file has the same sections: header (phase, estim
 | [T50](T50-docker-compose.md) Docker Compose | 5 Delivery | 15 min | T12, T41, T42 | — |
 | [T51](T51-readme-and-decisions.md) README and DECISIONS | 5 Delivery | 15 min | T30, T50 | — |
 | [T52](T52-final-review.md) Final review | 5 Delivery | 10 min | all | — |
+| [T60](T60-review-adjustments.md) Review adjustments | After delivery | 20 min | T52 | — |
 
 ```mermaid
 flowchart LR

@@ -27,6 +27,20 @@
               "description": "Branded envelopes for correspondence and marketing.",
               "priceRange": "$20 - $120",
               "image": "https://placehold.co/600x400/png?text=Envelopes"
+            },
+            {
+              "id": "notepads",
+              "name": "Notepads",
+              "description": "Branded notepads with 25, 50 or 100 sheets per pad.",
+              "priceRange": "$25 - $180",
+              "image": "https://placehold.co/600x400/png?text=Notepads"
+            },
+            {
+              "id": "presentation-folders",
+              "name": "Presentation Folders",
+              "description": "Pocket folders with optional business card slits.",
+              "priceRange": "$60 - $400",
+              "image": "https://placehold.co/600x400/png?text=Presentation+Folders"
             }
           ]
         },
@@ -53,6 +67,20 @@
               "description": "Double-sided postcards for direct mail or handouts.",
               "priceRange": "$20 - $180",
               "image": "https://placehold.co/600x400/png?text=Postcards"
+            },
+            {
+              "id": "posters",
+              "name": "Posters",
+              "description": "Posters from 11x17 to 24x36 on gloss or satin paper.",
+              "priceRange": "$20 - $250",
+              "image": "https://placehold.co/600x400/png?text=Posters"
+            },
+            {
+              "id": "door-hangers",
+              "name": "Door Hangers",
+              "description": "Die-cut door hangers on heavy card stock.",
+              "priceRange": "$35 - $220",
+              "image": "https://placehold.co/600x400/png?text=Door+Hangers"
             }
           ]
         }
@@ -84,6 +112,20 @@
               "description": "Wall and desk calendars with custom branding.",
               "priceRange": "$30 - $220",
               "image": "https://placehold.co/600x400/png?text=Calendars"
+            },
+            {
+              "id": "notebooks",
+              "name": "Notebooks",
+              "description": "Spiral or perfect-bound notebooks with a custom cover.",
+              "priceRange": "$50 - $500",
+              "image": "https://placehold.co/600x400/png?text=Notebooks"
+            },
+            {
+              "id": "greeting-cards",
+              "name": "Greeting Cards",
+              "description": "Folded greeting cards with matching envelopes.",
+              "priceRange": "$30 - $200",
+              "image": "https://placehold.co/600x400/png?text=Greeting+Cards"
             }
           ]
         },
@@ -103,6 +145,20 @@
               "description": "Canvas and framed prints for interior decor.",
               "priceRange": "$60 - $300",
               "image": "https://placehold.co/600x400/png?text=Wall+Art"
+            },
+            {
+              "id": "stickers",
+              "name": "Stickers",
+              "description": "Die-cut or kiss-cut vinyl stickers in any shape.",
+              "priceRange": "$20 - $150",
+              "image": "https://placehold.co/600x400/png?text=Stickers"
+            },
+            {
+              "id": "banners",
+              "name": "Banners",
+              "description": "Vinyl banners with grommets for indoor or outdoor use.",
+              "priceRange": "$40 - $300",
+              "image": "https://placehold.co/600x400/png?text=Banners"
             }
           ]
         }

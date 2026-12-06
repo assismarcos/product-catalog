@@ -276,7 +276,8 @@ onUnmounted(() => {
         <el-breadcrumb-item v-for="ancestor in ancestors" :key="ancestor.id">
           <a href="#" class="crumb" @click.prevent="select(ancestor.id)">{{ ancestor.name }}</a>
         </el-breadcrumb-item>
-        <el-breadcrumb-item v-if="!ancestors.length">Top level</el-breadcrumb-item>
+        <!-- The path ends with the selected category; Element Plus styles the last item as plain text. -->
+        <el-breadcrumb-item>{{ current.name }}</el-breadcrumb-item>
       </el-breadcrumb>
 
       <div class="detail-head">
