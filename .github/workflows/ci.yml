@@ -1,0 +1,84 @@
+# Runs the same gates as a developer before a merge (DD-04 §5): backend, frontend and the Docker images.
+name: CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore backend/ProductCatalog.slnx
+
+      - name: Build (warnings are errors)
+        run: dotnet build backend/ProductCatalog.slnx --no-restore
+
+      - name: Format
+        run: dotnet format backend/ProductCatalog.slnx --verify-no-changes --no-restore
+
+      - name: Unit tests
+        run: dotnet test backend/ProductCatalog.slnx --no-build --filter "Category!=Integration"
+
+      # Testcontainers starts SQL Server in the runner's Docker (ADR-0008).
+      - name: Integration tests
+        run: dotnet test backend/ProductCatalog.slnx --no-build --filter "Category=Integration"
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Tests
+        run: npm run test
+
+      # The lint script fixes what it can, so a changed file means the commit was not lint-clean.
+      - name: Lint
+        run: npm run lint && git diff --exit-code
+
+      - name: Type-check and build
+        run: npm run build
+
+  docker:
+    name: Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the API image
+        run: docker build --tag product-catalog-api backend
+
+      - name: Build the web image
+        run: docker build --tag product-catalog-web frontend

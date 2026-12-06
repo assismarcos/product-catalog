@@ -1,5 +1,7 @@
 # Product Catalog
 
+[![CI](https://github.com/assismarcos/product-catalog/actions/workflows/ci.yml/badge.svg)](https://github.com/assismarcos/product-catalog/actions/workflows/ci.yml)
+
 A catalog manager for a commercial printing company. Bob, the catalog admin, manages a category tree (up to 10 levels) and the products in it; customers browse the tree and filter products by one or more categories.
 
 - **Backend:** ASP.NET Core 10 (controllers), EF Core 10, SQL Server 2022
@@ -82,6 +84,10 @@ npm run build
 ```
 
 Integration tests start their own SQL Server container (Testcontainers) and reset it between tests (Respawn); they never touch the Compose database.
+
+### Continuous integration
+
+GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the same checks on every push to `main` or a `feat/**` branch and on pull requests to `main`: the backend build, format check, unit and integration tests; the frontend tests, lint and build; and a build of both Docker images. Nothing is deployed.
 
 ## Project layout
 
