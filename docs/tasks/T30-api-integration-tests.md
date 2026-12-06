@@ -19,6 +19,7 @@ Prove the HTTP contract end to end against a real SQL Server container: status c
 
 ## Scope — files you may create or change
 - `backend/tests/ProductCatalog.IntegrationTests/Api/CategoriesApiTests.cs`, `Api/ProductsApiTests.cs`, `Api/ApiTestBase.cs` (shared client and seed helpers)
+- Added with the developer's OK after a test found the bug: `backend/src/ProductCatalog.Api/Http/ValidationProblemResponse.cs` and `Program.cs` (T12). The automatic 400 returned C# names (`Name`) as `errors` keys for request records; it now returns JSON names (`name`).
 
 ## Out of scope
 - Production code: a failing test that reveals a bug is reported, and the fix goes to the owning task's area with the developer's OK
