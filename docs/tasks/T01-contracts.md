@@ -25,6 +25,7 @@ Put every shared type on `main` before the feature work starts, so T10, T11, T20
   - `Categories/`: request and response records, `CategoryNode`, `CategoryErrors`, `ICategoryRepository`, `CategoryService` (shape)
   - `Products/`: request and response records, `CategoryRef`, `ProductErrors`, `IProductRepository`, `ProductService` (shape)
   - `DependencyInjection.cs`: `AddApplication()` registers `CategoryService` and `ProductService` (scoped)
+  - `ProductCatalog.Application.csproj` and `backend/Directory.Packages.props`: add `Microsoft.Extensions.DependencyInjection.Abstractions`, the only package `AddApplication()` needs (no EF Core, no ASP.NET Core)
 - `backend/tests/ProductCatalog.UnitTests/Application/Common/**`
 
 ## Out of scope

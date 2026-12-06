@@ -68,7 +68,7 @@ flowchart TB
 | Project | Holds | Rule |
 | --- | --- | --- |
 | Domain | `Category`, `Product`, `ProductDetails`, `CategoryTree` (depth / cycle checks, answers with `TreeCheck`), `DomainException` | No NuGet packages. Pure C#, fully unit tested. |
-| Application | `CategoryService` (including the storefront tree), `ProductService`, request/response records, `ICategoryRepository`, `IProductRepository`, `Result<T>` / `Error`, `CategoryErrors` / `ProductErrors`, `AddApplication()` | No EF Core, no ASP.NET Core. |
+| Application | `CategoryService` (including the storefront tree), `ProductService`, request/response records, `ICategoryRepository`, `IProductRepository`, `Result<T>` / `Error`, `CategoryErrors` / `ProductErrors`, `AddApplication()` | No EF Core, no ASP.NET Core. One package: `Microsoft.Extensions.DependencyInjection.Abstractions` for `AddApplication()`. |
 | Infrastructure | `CatalogDbContext`, entity configurations, repositories, migrations, `CatalogSeeder`, `DatabaseInitializer`, `AddInfrastructure()` | Implements the ports. Translates unique-index and FK violations into `Error.Conflict` with the documented code. |
 | Api | `Program.cs`, `CategoriesController`, `ProductsController`, result → HTTP mapping, global exception handler, health check | Never returns entities. Composition root. |
 
