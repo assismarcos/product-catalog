@@ -58,6 +58,6 @@ public sealed class HostTests(SqlServerFixture fixture) : IAsyncLifetime
         // Assert
         await using var db = fixture.CreateDbContext();
         (await db.Categories.CountAsync(Ct)).ShouldBe(7); // AC-13
-        (await db.Products.CountAsync(Ct)).ShouldBe(11);
+        (await db.Products.CountAsync(Ct)).ShouldBe(19);
     }
 }

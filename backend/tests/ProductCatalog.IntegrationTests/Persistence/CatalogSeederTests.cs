@@ -12,7 +12,7 @@ public sealed class CatalogSeederTests(SqlServerFixture fixture) : DatabaseTestB
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     [Fact]
-    public async Task Seed_OnEmptyDatabase_Creates7CategoriesAnd11Products()
+    public async Task Seed_OnEmptyDatabase_Creates7CategoriesAnd19Products()
     {
         // Arrange
         await using var db = NewContext();
@@ -24,7 +24,7 @@ public sealed class CatalogSeederTests(SqlServerFixture fixture) : DatabaseTestB
         // Assert
         await using var check = NewContext();
         (await check.Categories.CountAsync(Ct)).ShouldBe(7); // AC-13
-        (await check.Products.CountAsync(Ct)).ShouldBe(11);
+        (await check.Products.CountAsync(Ct)).ShouldBe(19);
         var essentials = await check.Categories.SingleAsync(c => c.Name == "Business Essentials", Ct);
         var business = await check.Categories.SingleAsync(c => c.Name == "Business", Ct);
         essentials.ParentId.ShouldBe(business.Id);
@@ -52,6 +52,6 @@ public sealed class CatalogSeederTests(SqlServerFixture fixture) : DatabaseTestB
         // Assert
         await using var check = NewContext();
         (await check.Categories.CountAsync(Ct)).ShouldBe(7); // AC-13
-        (await check.Products.CountAsync(Ct)).ShouldBe(11);
+        (await check.Products.CountAsync(Ct)).ShouldBe(19);
     }
 }

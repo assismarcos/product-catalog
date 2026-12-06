@@ -109,9 +109,9 @@ public sealed class CategoriesApiTests(SqlServerFixture fixture) : ApiTestBase(f
         response.StatusCode.ShouldBe(HttpStatusCode.Conflict); // AC-6
         var problem = await ReadProblemAsync(response);
         problem.Code.ShouldBe("category.not_empty");
-        problem.Detail.ShouldNotBeNull().ShouldContain("3 products");
+        problem.Detail.ShouldNotBeNull().ShouldContain("5 products");
         var products = await Client.GetFromJsonAsync<List<ProductSummary>>("/api/products", Ct);
-        products.ShouldNotBeNull().Count.ShouldBe(11);
+        products.ShouldNotBeNull().Count.ShouldBe(19);
     }
 
     [Fact]
@@ -142,9 +142,9 @@ public sealed class CategoriesApiTests(SqlServerFixture fixture) : ApiTestBase(f
         var tree = await response.Content.ReadFromJsonAsync<List<CategoryNode>>(Ct);
         var root = tree.ShouldNotBeNull().ShouldHaveSingleItem();
         root.Name.ShouldBe("Print Products");
-        root.TotalProductCount.ShouldBe(11);
+        root.TotalProductCount.ShouldBe(19);
         root.Children.Select(c => (c.Name, c.Level, c.TotalProductCount))
-            .ShouldBe([("Business", 2, 6), ("Publishing & Custom", 2, 5)]);
-        FindNode(tree, "Specialty & Custom").ProductCount.ShouldBe(2);
+            .ShouldBe([("Business", 2, 10), ("Publishing & Custom", 2, 9)]);
+        FindNode(tree, "Specialty & Custom").ProductCount.ShouldBe(4);
     }
 }

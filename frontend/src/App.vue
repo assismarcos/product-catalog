@@ -35,15 +35,18 @@ const isAdmin = computed(() => route.name === 'admin')
 </template>
 
 <style scoped>
+/* The status bar is fixed, so the page keeps room for it at the bottom. */
 .shell {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  padding-bottom: var(--status-height);
 }
 
 .shell > main {
   flex: 1;
   width: 100%;
+  padding-bottom: var(--space-xxl);
 }
 
 /* Above the sticky nav, so the links' enlarged hit area is not covered by it. */
@@ -139,17 +142,26 @@ const isAdmin = computed(() => route.name === 'admin')
   font-size: 12px;
 }
 
+/* Below the utility strip and the sticky nav; Element Plus overlays (drawers, dialogs) cover it. */
 .footer {
-  margin-top: var(--space-section);
-  padding: var(--space-xxl);
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  height: var(--status-height);
+  padding: 0 var(--space-xl);
   background: var(--ink);
   color: var(--steel);
   font-size: 12px;
+  white-space: nowrap;
 }
 
 .footer strong {
   color: var(--on-ink);
-  font-size: 14px;
 }
 
 @media (max-width: 767px) {
@@ -169,8 +181,7 @@ const isAdmin = computed(() => route.name === 'admin')
   }
 
   .footer {
-    margin-top: 48px;
-    padding: var(--space-xl) var(--space-md);
+    padding: 0 var(--space-md);
   }
 }
 </style>

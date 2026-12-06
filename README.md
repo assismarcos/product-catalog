@@ -28,7 +28,7 @@ cp .env.example .env        # demo SA password for a local machine only
 docker compose up --build
 ```
 
-The first start builds the images, creates the database and loads the sample catalog from the brief (7 categories, 11 products).
+The first start builds the images, creates the database and loads the sample catalog: the brief's 7 categories and 11 products, plus 8 more products so the storefront has more to filter.
 
 | What | URL |
 | --- | --- |
@@ -39,6 +39,14 @@ The first start builds the images, creates the database and loads the sample cat
 | Health | http://localhost:5080/health |
 
 Stop with `Ctrl+C`; `docker compose down -v` also deletes the data, so the next start seeds again.
+
+To start completely from scratch, also remove the images Compose built (and, optionally, the SQL Server image and the build cache):
+
+```bash
+docker compose down -v --rmi local    # containers, database volume and the api/web images
+docker compose down -v --rmi all      # the same, plus the SQL Server image (about 2 GB, downloaded again on the next start)
+docker builder prune                  # optional: the build cache left by the image builds
+```
 
 ## Run locally (API and frontend outside Docker)
 
