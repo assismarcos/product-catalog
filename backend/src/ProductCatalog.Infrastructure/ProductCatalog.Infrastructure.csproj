@@ -8,4 +8,8 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Persistence\Seed\catalog-seed.json" LogicalName="catalog-seed.json" />
+  </ItemGroup>
+
 </Project>

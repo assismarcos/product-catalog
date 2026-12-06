@@ -1,0 +1,3 @@
+# EF Core generates these files; analyzers and formatting rules do not apply to them.
+[*.cs]
+generated_code = true

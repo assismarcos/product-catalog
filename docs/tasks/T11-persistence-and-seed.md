@@ -26,6 +26,7 @@ Map the entities to SQL Server with every constraint, create the initial migrati
   - `Repositories/CategoryRepository.cs`, `Repositories/ProductRepository.cs`
   - `DependencyInjection.cs`: `AddInfrastructure(string connectionString)` (DbContext, repositories, seeder, initializer)
   - `ProductCatalog.Infrastructure.csproj` (embedded resource only)
+- `.editorconfig` (root): private constants and static readonly fields are PascalCase; the T00 rule asked for `_` on them
 - `backend/tests/ProductCatalog.IntegrationTests/Fixtures/SqlServerFixture.cs`, `Fixtures/SqlServerCollection.cs`
 - `backend/tests/ProductCatalog.IntegrationTests/Persistence/**`
 

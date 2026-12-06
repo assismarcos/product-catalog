@@ -1,0 +1,112 @@
+{
+  "name": "Print Products",
+  "children": [
+    {
+      "name": "Business",
+      "children": [
+        {
+          "name": "Business Essentials",
+          "children": [
+            {
+              "id": "business-cards",
+              "name": "Business Cards",
+              "description": "Business cards in matte, gloss, or soft-touch finish.",
+              "priceRange": "$15 - $100",
+              "image": "https://placehold.co/600x400/png?text=Business+Cards"
+            },
+            {
+              "id": "letterheads",
+              "name": "Letterheads",
+              "description": "Custom letterheads with logo on professional stock.",
+              "priceRange": "$25 - $150",
+              "image": "https://placehold.co/600x400/png?text=Letterheads"
+            },
+            {
+              "id": "envelopes",
+              "name": "Envelopes",
+              "description": "Branded envelopes for correspondence and marketing.",
+              "priceRange": "$20 - $120",
+              "image": "https://placehold.co/600x400/png?text=Envelopes"
+            }
+          ]
+        },
+        {
+          "name": "Marketing Materials",
+          "children": [
+            {
+              "id": "flyers",
+              "name": "Flyers",
+              "description": "Full-color flyers for events, sales, and promos.",
+              "priceRange": "$30 - $250",
+              "image": "https://placehold.co/600x400/png?text=Flyers"
+            },
+            {
+              "id": "brochures",
+              "name": "Brochures",
+              "description": "Tri-fold brochures with custom layouts and finishes.",
+              "priceRange": "$40 - $300",
+              "image": "https://placehold.co/600x400/png?text=Brochures"
+            },
+            {
+              "id": "postcards",
+              "name": "Postcards",
+              "description": "Double-sided postcards for direct mail or handouts.",
+              "priceRange": "$20 - $180",
+              "image": "https://placehold.co/600x400/png?text=Postcards"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Publishing & Custom",
+      "children": [
+        {
+          "name": "Publishing & Stationery",
+          "children": [
+            {
+              "id": "books",
+              "name": "Books",
+              "description": "Perfect- or spiral-bound books, manuals, and guides.",
+              "priceRange": "$100 - $1000",
+              "image": "https://placehold.co/600x400/png?text=Books"
+            },
+            {
+              "id": "journals",
+              "name": "Journals",
+              "description": "Custom journals with lined or blank pages.",
+              "priceRange": "$45 - $250",
+              "image": "https://placehold.co/600x400/png?text=Journals"
+            },
+            {
+              "id": "calendars",
+              "name": "Calendars",
+              "description": "Wall and desk calendars with custom branding.",
+              "priceRange": "$30 - $220",
+              "image": "https://placehold.co/600x400/png?text=Calendars"
+            }
+          ]
+        },
+        {
+          "name": "Specialty & Custom",
+          "children": [
+            {
+              "id": "certificates",
+              "name": "Certificates",
+              "description": "Award certificates on textured stock with foil.",
+              "priceRange": "$20 - $80",
+              "image": "https://placehold.co/600x400/png?text=Certificates"
+            },
+            {
+              "id": "wall-art",
+              "name": "Wall Art",
+              "description": "Canvas and framed prints for interior decor.",
+              "priceRange": "$60 - $300",
+              "image": "https://placehold.co/600x400/png?text=Wall+Art"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
