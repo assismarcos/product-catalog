@@ -28,7 +28,9 @@ sequenceDiagram
     E-->>UI: 400 / 422 ProblemDetails
   else TreeCheck.Ok
     S->>R: GetByIdAsync(7)  (tracked)
-    S->>R: category.MoveTo(12, now); SaveChangesAsync()
+    S->>S: category.MoveTo(12, now)
+    S->>R: SaveChangesAsync()
+    S-->>E: Result success (CategoryResponse)
     E-->>UI: 200 CategoryResponse
   end
 ```
